@@ -17,7 +17,7 @@ Aucun besoin constaté pour l'instant : à commencer quand quelqu'un veut ces im
 - [ ] Le code et les images ne contiennent rien d'un vrai logement.
 
 ## Notes
-- Dépendances : [tester les formes 3D](../tech/tester-controles-et-formes-3d.md) d'abord, car les images montrent ces formes.
+- Dépendances : aucune.
 - Risques et inconnues : gros travail. Le Python de Blender n'a pas le paquet `plan_logement` : le script ne peut que lire des fichiers. Vérifier la licence de toute texture avant de l'ajouter.
 - Issues et PR liées : aucune.
 

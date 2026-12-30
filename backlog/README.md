@@ -34,6 +34,5 @@ Pour un bug : les étapes pour le reproduire, le résultat attendu, le résultat
 
 | Type | Priorité | Sujet |
 | ---- | -------- | ----- |
-| tech | P2 | [Tester les contrôles et les formes 3D](tech/tester-controles-et-formes-3d.md) |
 | tech | P2 | [Lancer les tests sur GitHub, sous Windows et Linux](tech/tests-automatiques-github.md) |
 | feat | P3 | [Produire des images 3D du logement](feat/images-3d-du-logement.md) |

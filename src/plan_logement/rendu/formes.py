@@ -230,7 +230,7 @@ def lit(e: dict, plan: Plan, plafond_m: float) -> list[Objet]:
         tete, couchage, sens, face_tete, pied = (longueur - t, longueur), (0.0, longueur - t), -1, longueur - t, 0.0
     z = e["couchage_m"]
     # lit haut : le cadre et le matelas restent entre les poteaux, en travers ; la couette deborde du matelas de DEBORD_M, dans les poteaux (plus
-    # epais que le debord) : elle ne sort pas de l'emprise, et ses cotes ne sont pas dans le plan de ceux du matelas (faces superposees, rayees au rendu)
+    # epais que le debord) : elle ne sort de l'emprise qu'au pied, et ses cotes ne sont pas dans le plan de ceux du matelas (faces superposees, rayees au rendu)
     a, b = (c * plan.S for c in poteaux or (0.0, 0.0))
     debord = DEBORD_M * plan.S
     couette = pave(face_tete + sens * COUETTE_RETRAIT_M * plan.S, pied + sens * debord, b - debord, largeur - b + debord, z - TOMBE_M, z + EPAISSEUR_COUETTE_M)

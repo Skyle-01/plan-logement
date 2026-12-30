@@ -1,5 +1,5 @@
 """Le depot, vu des tests : le seul endroit des tests qui situe la racine et le logement d'exemple (voir plan_logement/projet.py),
-et ce que partagent les tests : lancer une commande, comparer a un fichier commite, copier les donnees de l'exemple, remplacer les exports par Edge."""
+et ce que partagent les tests : lancer une commande, comparer a un fichier commite, construire une piece d'essai, copier les donnees de l'exemple, remplacer les exports par Edge."""
 import json
 import re
 import shutil
@@ -10,6 +10,8 @@ from pathlib import Path
 import pytest
 
 from plan_logement import generation
+from plan_logement.donnees.chargement import charger
+from plan_logement.modele.plan import Plan
 from plan_logement.projet import projet_du_dossier
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -30,6 +32,19 @@ def generer(*arguments: str) -> subprocess.CompletedProcess[str]:
 def ecrire_json(chemin: Path, contenu: dict) -> Path:
     chemin.write_text(json.dumps(contenu, ensure_ascii=False), encoding="utf-8", newline="\n")
     return chemin
+
+
+def piece_d_essai(dossier: Path, **cles: object) -> Plan:
+    """Le plan d'une piece inventee de 4 x 3 m d'axe en axe, avec les cles donnees en plus (en m). Ses murs font 20 cm : l'interieur va de 0,1 a 3,9 m et de 0,1 a 2,9 m.
+    E1 est le mur du nord, E2 celui de l'est, E3 celui du sud et E4 celui de l'ouest."""
+    donnees = {"epaisseur_murs_m": 0.2, "epaisseur_cloisons_m": 0.07, "contour": [[0, 3], [4, 3], [4, 0], [0, 0]], "cloisons": [], "pieces": {}, **cles}
+    return Plan(charger(ecrire_json(dossier / "essai.json", donnees)))
+
+
+def objet_d_essai(ident: str, x: float, y: float, largeur: float, profondeur: float, **champs: object) -> dict:
+    """Un objet rectangle (en m) dont le coin sud-ouest est en (x, y). Ses cotes : 0 au sud, 1 a l'est, 2 au nord, 3 a l'ouest."""
+    polygone = [[x, y], [x + largeur, y], [x + largeur, y + profondeur], [x, y + profondeur]]
+    return {"id": ident, "etiquette": "", "dimensions": "", "polygone": polygone, **champs}
 
 
 def copier_donnees(dossier: Path) -> Path:

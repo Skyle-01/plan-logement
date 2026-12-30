@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="430"
+   height="394"
+   viewBox="-22.5 -40 430 394"
+   version="1.1"
+   id="svg138"
+   sodipodi:docname="futur.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs142">
+
+  </defs>
+  <sodipodi:namedview
+     id="namedview140"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:current-layer="murs" />
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="faux murs"
+     id="faux-murs"
+     transform="translate(20,20)">
+    <line id="faux_mur1a" x1="37" y1="44.945" x2="39.711" y2="44.945" style="stroke:#00bfff;stroke-width:1;stroke-dasharray:3,2" />
+    <line id="faux_mur1b" x1="198.717" y1="44.945" x2="199.666" y2="44.945" style="stroke:#00bfff;stroke-width:1;stroke-dasharray:3,2" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="cloisons"
+     id="cloisons"
+     transform="translate(20,20)">
+    <line id="cloison1" x1="199.666" y1="-36.388" x2="199.666" y2="180.5" style="stroke:#000000;stroke-width:1.898;stroke-linecap:square" />
+    <line id="cloison2" x1="199.666" y1="58.501" x2="308.11" y2="58.501" style="stroke:#000000;stroke-width:1.898;stroke-linecap:square" />
+    <line id="cloison3" x1="199.666" y1="120.856" x2="308.11" y2="120.856" style="stroke:#000000;stroke-width:1.898;stroke-linecap:square" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="murs"
+     id="murs"
+     transform="translate(20,20)">
+    <pattern id="hachure-beton" patternUnits="userSpaceOnUse" width="2.4" height="2.4" patternTransform="rotate(45)"><rect width="2.4" height="2.4" style="fill:#ffffff" /><line x1="0" y1="0" x2="0" y2="2.4" style="stroke:#000000;stroke-width:0.5" /></pattern><path id="contour" d="M 34.289,-39.099 34.289,183.211 268.566,183.211 310.821,140.956 310.821,-39.099 Z M 39.711,-33.677 305.399,-33.677 305.399,138.711 266.321,177.789 39.711,177.789 Z" style="fill:url(#hachure-beton);fill-rule:evenodd;stroke:#000000;stroke-width:0.6;stroke-linejoin:miter" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="fenetres"
+     id="fenetres"
+     transform="translate(20,20)">
+    <g id="fenetre1" style="fill:#ffffff;stroke:#000000;stroke-width:1"><polygon points="61.4,-33.677 93.933,-33.677 93.933,-39.099 61.4,-39.099" /><line x1="61.4" y1="-36.388" x2="93.933" y2="-36.388" /></g>
+    <g id="fenetre2" style="fill:#ffffff;stroke:#000000;stroke-width:1"><polygon points="148.155,-33.677 180.688,-33.677 180.688,-39.099 148.155,-39.099" /><line x1="148.155" y1="-36.388" x2="180.688" y2="-36.388" /></g>
+    <g id="fenetre3" style="fill:#ffffff;stroke:#000000;stroke-width:1"><polygon points="305.399,-9.277 305.399,28.678 310.821,28.678 310.821,-9.277" /><line x1="308.11" y1="-9.277" x2="308.11" y2="28.678" /></g>
+    <g id="fenetre4" style="fill:#ffffff;stroke:#000000;stroke-width:1"><polygon points="295.349,148.761 276.371,167.739 280.205,171.573 299.183,152.595" /><line x1="297.266" y1="150.678" x2="278.288" y2="169.656" /></g>
+    <g id="fenetre5" style="fill:#ffffff;stroke:#000000;stroke-width:1"><polygon points="39.711,115.434 39.711,82.9 34.289,82.9 34.289,115.434" /><line x1="37" y1="115.434" x2="37" y2="82.9" /></g>
+    <g id="vantailF1" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="61.4" y1="-36.388" x2="61.4" y2="-20.121" /><path d="M 77.666,-36.388 A 16.267,16.267 0 0 1 61.4,-20.121" /></g>
+    <g id="vantailF3" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="308.11" y1="28.678" x2="289.132" y2="28.678" /><path d="M 308.11,9.701 A 18.978,18.978 0 0 0 289.132,28.678" /></g>
+    <g id="vantailF4" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="297.266" y1="150.678" x2="278.288" y2="131.7" /><path d="M 278.288,169.656 A 26.839,26.839 0 0 1 278.288,131.7" /></g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="portes"
+     id="portes"
+     transform="translate(20,20)">
+    <rect x="156.288" y="177.789" width="24.4" height="5.422" style="fill:#ffffff;stroke:#000000;stroke-width:1" />
+    <g id="fenetre6" style="fill:#ffffff;stroke:#000000;stroke-width:1"><polygon points="64.111,183.211 107.489,183.211 107.489,177.789 64.111,177.789" /><line x1="64.111" y1="180.5" x2="107.489" y2="180.5" /></g>
+    <g id="porte1" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="180.688" y1="180.5" x2="180.688" y2="156.1" /><path d="M 180.688,156.1 A 24.4,24.4 0 0 0 156.288,180.5" /></g>
+    <g id="porte2" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="64.111" y1="180.5" x2="64.111" y2="158.811" /><path d="M 64.111,158.811 A 21.689,21.689 0 0 1 85.8,180.5" /></g>
+    <g id="porte3" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="107.489" y1="180.5" x2="107.489" y2="158.811" /><path d="M 107.489,158.811 A 21.689,21.689 0 0 0 85.8,180.5" /></g>
+    <rect x="198.417" y="23.256" width="2.498" height="21.689" style="fill:#ffffff;stroke:none" /><g id="porte_chambre" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="199.666" y1="44.945" x2="221.355" y2="44.945" /><path d="M 199.666,23.256 A 21.689,21.689 0 0 1 221.355,44.945" /></g>
+    <rect x="198.417" y="79.376" width="2.498" height="19.791" style="fill:#ffffff;stroke:none" /><g id="porte_salle_de_bain" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="199.666" y1="99.167" x2="219.457" y2="99.167" /><path d="M 199.666,79.376 A 19.791,19.791 0 0 1 219.457,99.167" /></g>
+    <rect x="198.417" y="128.989" width="2.498" height="21.689" style="fill:#ffffff;stroke:none" /><g id="porte_bureau" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="199.666" y1="128.989" x2="221.355" y2="128.989" /><path d="M 199.666,150.678 A 21.689,21.689 0 0 0 221.355,128.989" /></g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="reperes"
+     id="reperes"
+     transform="translate(20,20)">
+
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="equipements"
+     id="equipements"
+     transform="translate(20,20)">
+    <g id="equipement_plan_de_travail"><polygon points="39.711,-33.677 121.044,-33.677 121.044,-17.41 39.711,-17.41" style="fill:#96237a;fill-opacity:0.12;stroke:#96237a;stroke-width:0.4" /><g></g><text style="font-size:3.2px;font-family:sans-serif;text-anchor:middle;fill:#96237a"><tspan x="80.378" y="-25.544" style="font-size:2.4px"></tspan></text></g>
+    <g id="equipement_refrigerateur"><polygon points="121.044,-33.677 137.311,-33.677 137.311,-17.41 121.044,-17.41" style="fill:#96237a;fill-opacity:0.12;stroke:#96237a;stroke-width:0.4" /><g></g><text style="font-size:3.2px;font-family:sans-serif;text-anchor:middle;fill:#96237a"><tspan x="129.177" y="-25.544">frigo</tspan><tspan x="129.177" y="-22.344" style="font-size:2.4px">60 x 60</tspan></text></g>
+    <g id="equipement_baignoire"><polygon points="259.31,59.449 305.399,59.449 305.399,78.427 259.31,78.427" style="fill:#96237a;fill-opacity:0.12;stroke:#96237a;stroke-width:0.4" /><g></g><text style="font-size:3.2px;font-family:sans-serif;text-anchor:middle;fill:#96237a"><tspan x="282.355" y="68.938">baignoire</tspan><tspan x="282.355" y="72.138" style="font-size:2.4px">170 x 70</tspan></text></g>
+    <g id="equipement_vasque"><polygon points="259.31,119.907 280.999,119.907 280.999,107.436 259.31,107.436" style="fill:#96237a;fill-opacity:0.12;stroke:#96237a;stroke-width:0.4" /><g></g><text style="font-size:3.2px;font-family:sans-serif;text-anchor:middle;fill:#96237a"><tspan x="270.155" y="113.671">vasque</tspan><tspan x="270.155" y="116.871" style="font-size:2.4px">80 x 46</tspan></text></g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="mobilier"
+     id="mobilier"
+     transform="translate(20,20)">
+    <g id="mobilier_table"><polygon points="107.489,6.99 150.866,6.99 150.866,31.39 107.489,31.39" style="fill:#e07b00;fill-opacity:0.12;stroke:#e07b00;stroke-width:0.4" /><g></g><text style="font-size:3.2px;font-family:sans-serif;text-anchor:middle;fill:#e07b00"><tspan x="129.177" y="19.19">table</tspan><tspan x="129.177" y="22.39" style="font-size:2.4px">160 x 90</tspan></text></g>
+    <g id="mobilier_canape"><polygon points="39.711,69.345 64.111,69.345 64.111,128.989 39.711,128.989" style="fill:#e07b00;fill-opacity:0.12;stroke:#e07b00;stroke-width:0.4" /><g></g><text style="font-size:3.2px;font-family:sans-serif;text-anchor:middle;fill:#e07b00"><tspan x="51.911" y="99.167">canapé</tspan><tspan x="51.911" y="102.367" style="font-size:2.4px">90 x 220</tspan></text></g>
+    <g id="mobilier_lit"><polygon points="232.199,-33.677 275.577,-33.677 275.577,20.545 232.199,20.545" style="fill:#e07b00;fill-opacity:0.12;stroke:#e07b00;stroke-width:0.4" /><g></g><text style="font-size:3.2px;font-family:sans-serif;text-anchor:middle;fill:#e07b00"><tspan x="253.888" y="-6.566">lit</tspan><tspan x="253.888" y="-3.366" style="font-size:2.4px">160 x 200</tspan></text></g>
+    <g id="mobilier_bureau"><polygon points="232.199,121.805 270.155,121.805 270.155,140.782 232.199,140.782" style="fill:#e07b00;fill-opacity:0.12;stroke:#e07b00;stroke-width:0.4" /><g></g><text style="font-size:3.2px;font-family:sans-serif;text-anchor:middle;fill:#e07b00"><tspan x="251.177" y="131.294">bureau</tspan><tspan x="251.177" y="134.494" style="font-size:2.4px">140 x 70</tspan></text></g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="electricite"
+     id="electricite"
+     transform="translate(20,20)">
+    <line x1="198.717" y1="158.811" x2="118.333" y2="115.434" style="fill:none;stroke:#a07800;stroke-width:0.35;stroke-dasharray:1.5,1" />
+    <g id="electricite_sejour_interrupteur"><g transform="translate(195.717,155.811) scale(0.25)" style="fill:none;stroke:#a07800;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><circle cx="15" cy="12" r="3" />
+  <rect width="20" height="14" x="2" y="5" rx="7" /></g><text x="200.817" y="159.911" style="font-size:2.4px;font-family:sans-serif;text-anchor:start;fill:#a07800;stroke:#ffffff;stroke-width:0.6;paint-order:stroke">I1</text></g>
+    <g id="electricite_sejour_prise"><g transform="translate(195.717,112.434) scale(0.25)" style="fill:#a07800;stroke:#a07800;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M12 22v-5" />
+  <path d="M15 8V2" />
+  <path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" />
+  <path d="M9 8V2" /></g><text x="200.817" y="116.534" style="font-size:2.4px;font-family:sans-serif;text-anchor:start;fill:#a07800;stroke:#ffffff;stroke-width:0.6;paint-order:stroke">P1 x2</text></g>
+    <g id="electricite_chambre_prise"><g transform="translate(197.615,-12.277) scale(0.25)" style="fill:#a07800;stroke:#a07800;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M12 22v-5" />
+  <path d="M15 8V2" />
+  <path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" />
+  <path d="M9 8V2" /></g><text x="202.715" y="-8.177" style="font-size:2.4px;font-family:sans-serif;text-anchor:start;fill:#a07800;stroke:#ffffff;stroke-width:0.6;paint-order:stroke">P2</text></g>
+    <g id="electricite_bureau_prise"><g transform="translate(240.044,118.805) scale(0.25)" style="fill:#a07800;stroke:#a07800;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M12 22v-5" />
+  <path d="M15 8V2" />
+  <path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" />
+  <path d="M9 8V2" /></g><text x="245.144" y="122.905" style="font-size:2.4px;font-family:sans-serif;text-anchor:start;fill:#a07800;stroke:#ffffff;stroke-width:0.6;paint-order:stroke">P3</text></g>
+    <g id="electricite_sejour_plafonnier"><g transform="translate(115.333,112.434) scale(0.25)" style="fill:#a07800;stroke:#a07800;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" /></g><text x="120.433" y="116.534" style="font-size:2.4px;font-family:sans-serif;text-anchor:start;fill:#a07800;stroke:#ffffff;stroke-width:0.6;paint-order:stroke">F1</text></g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="surfaces"
+     id="surfaces"
+     transform="translate(20,20)">
+    <text x="123.755" y="99.167" style="font-size:4.4px;font-family:sans-serif;text-anchor:middle;fill:#000000">Séjour <tspan style="font-weight:bold">28,74 m²</tspan></text>
+    <text x="80.378" y="34.101" style="font-size:4.4px;font-family:sans-serif;text-anchor:middle;fill:#000000">Cuisine <tspan style="font-weight:bold">17,01 m²</tspan></text>
+    <text x="253.888" y="36.812" style="font-size:4.4px;font-family:sans-serif;text-anchor:middle;fill:#000000">Chambre <tspan style="font-weight:bold">13,01 m²</tspan></text>
+    <text x="259.31" y="93.745" style="font-size:4.4px;font-family:sans-serif;text-anchor:middle;fill:#000000">Salle de bain <tspan style="font-weight:bold">8,62 m²</tspan></text>
+    <text x="240.333" y="147.967" style="font-size:4.4px;font-family:sans-serif;text-anchor:middle;fill:#000000">Bureau <tspan style="font-weight:bold">6,94 m²</tspan></text>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="cotes"
+     id="cotes"
+     transform="translate(20,20)">
+    <g id="cote1"><line x1="39.711" y1="-46.099" x2="305.399" y2="-46.099" style="stroke:#000000;stroke-width:0.5" /><polygon points="39.711,-46.099 42.111,-45.379 42.111,-46.819" style="fill:#000000;stroke:none" /><polygon points="305.399,-46.099 302.999,-45.379 302.999,-46.819" style="fill:#000000;stroke:none" /><g style="stroke:#000000;stroke-width:0.25"><line x1="39.711" y1="-33.677" x2="39.711" y2="-47.599" /><line x1="305.399" y1="-33.677" x2="305.399" y2="-47.599" /></g><text transform="translate(172.555,-50.499) rotate(-0)" y="1.925" style="font-size:5.5px;font-family:sans-serif;text-anchor:middle;fill:#000000">9,80 m</text></g>
+    <g id="cote2"><line x1="317.821" y1="-33.677" x2="317.821" y2="138.711" style="stroke:#000000;stroke-width:0.5" /><polygon points="317.821,-33.677 317.101,-31.277 318.541,-31.277" style="fill:#000000;stroke:none" /><polygon points="317.821,138.711 317.101,136.311 318.541,136.311" style="fill:#000000;stroke:none" /><g style="stroke:#000000;stroke-width:0.25"><line x1="305.399" y1="-33.677" x2="319.321" y2="-33.677" /><line x1="305.399" y1="138.711" x2="319.321" y2="138.711" /></g><text transform="translate(322.221,52.517) rotate(-90)" y="1.925" style="font-size:5.5px;font-family:sans-serif;text-anchor:middle;fill:#000000">6,36 m</text></g>
+    <g id="cote3"><line x1="314.183" y1="147.494" x2="275.104" y2="186.573" style="stroke:#000000;stroke-width:0.5" /><polygon points="314.183,147.494 311.977,148.682 312.995,149.7" style="fill:#000000;stroke:none" /><polygon points="275.104,186.573 276.292,184.367 277.31,185.385" style="fill:#000000;stroke:none" /><g style="stroke:#000000;stroke-width:0.25"><line x1="305.399" y1="138.711" x2="315.243" y2="148.555" /><line x1="266.321" y1="177.789" x2="276.165" y2="187.633" /></g><text transform="translate(297.755,170.145) rotate(-45)" y="1.925" style="font-size:5.5px;font-family:sans-serif;text-anchor:middle;fill:#000000">2,04 m</text></g>
+    <g id="cote4"><line x1="266.321" y1="190.211" x2="39.711" y2="190.211" style="stroke:#000000;stroke-width:0.5" /><polygon points="266.321,190.211 263.921,189.491 263.921,190.931" style="fill:#000000;stroke:none" /><polygon points="39.711,190.211 42.111,189.491 42.111,190.931" style="fill:#000000;stroke:none" /><g style="stroke:#000000;stroke-width:0.25"><line x1="266.321" y1="177.789" x2="266.321" y2="191.711" /><line x1="39.711" y1="177.789" x2="39.711" y2="191.711" /></g><text transform="translate(153.016,194.611) rotate(0)" y="1.925" style="font-size:5.5px;font-family:sans-serif;text-anchor:middle;fill:#000000">8,36 m</text></g>
+    <g id="cote5"><line x1="27.289" y1="177.789" x2="27.289" y2="-33.677" style="stroke:#000000;stroke-width:0.5" /><polygon points="27.289,177.789 28.009,175.389 26.569,175.389" style="fill:#000000;stroke:none" /><polygon points="27.289,-33.677 28.009,-31.277 26.569,-31.277" style="fill:#000000;stroke:none" /><g style="stroke:#000000;stroke-width:0.25"><line x1="39.711" y1="177.789" x2="25.789" y2="177.789" /><line x1="39.711" y1="-33.677" x2="25.789" y2="-33.677" /></g><text transform="translate(22.889,72.056) rotate(-90)" y="1.925" style="font-size:5.5px;font-family:sans-serif;text-anchor:middle;fill:#000000">7,80 m</text></g>
+    <g id="cote6"><line x1="200.615" y1="47.656" x2="305.399" y2="47.656" style="stroke:#000000;stroke-width:0.5" /><polygon points="200.615,47.656 203.015,48.376 203.015,46.936" style="fill:#000000;stroke:none" /><polygon points="305.399,47.656 302.999,48.376 302.999,46.936" style="fill:#000000;stroke:none" /><text transform="translate(253.007,43.256) rotate(0)" y="1.925" style="font-size:5.5px;font-family:sans-serif;text-anchor:middle;fill:#000000">3,87 m</text></g>
+    <g id="cote7"><line x1="229.488" y1="59.45" x2="229.488" y2="119.907" style="stroke:#000000;stroke-width:0.5" /><polygon points="229.488,59.45 228.768,61.849 230.208,61.849" style="fill:#000000;stroke:none" /><polygon points="229.488,119.907 228.768,117.507 230.208,117.507" style="fill:#000000;stroke:none" /><text transform="translate(225.088,89.678) rotate(-90)" y="1.925" style="font-size:5.5px;font-family:sans-serif;text-anchor:middle;fill:#000000">2,23 m</text></g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="cotes des passages"
+     id="cotes-passages"
+     transform="translate(20,20)">
+    <g id="cote_passage1"><line x1="39.711" y1="44.945" x2="198.717" y2="44.945" style="stroke:#000000;stroke-width:0.3" /><polygon points="39.711,44.945 41.511,45.485 41.511,44.405" style="fill:#000000;stroke:none" /><polygon points="198.717,44.945 196.917,45.485 196.917,44.405" style="fill:#000000;stroke:none" /><text transform="translate(119.214,42.385) rotate(0)" y="1.12" style="font-size:3.2px;font-family:sans-serif;text-anchor:middle;fill:#000000">5,86 m</text></g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="numeros des murs, portes et fenetres"
+     id="numeros-murs"
+     transform="translate(20,20)">
+    <g id="numero_E1" style="opacity:0.75"><rect x="169.755" y="-38.488" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="172.555" y="-35.388" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">E1</text></g>
+    <g id="numero_E2" style="opacity:0.75"><rect x="305.31" y="49.623" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="308.11" y="52.723" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">E2</text></g>
+    <g id="numero_E3" style="opacity:0.75"><rect x="284.977" y="158.067" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="287.777" y="161.167" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">E3</text></g>
+    <g id="numero_E4" style="opacity:0.75"><rect x="149.422" y="178.4" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="152.222" y="181.5" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">E4</text></g>
+    <g id="numero_E5" style="opacity:0.75"><rect x="34.2" y="69.956" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="37" y="73.056" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">E5</text></g>
+    <g id="numero_C1" style="opacity:0.75"><rect x="196.866" y="69.956" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="199.666" y="73.056" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">C1</text></g>
+    <g id="numero_C2" style="opacity:0.75"><rect x="251.088" y="56.401" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="253.888" y="59.501" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">C2</text></g>
+    <g id="numero_C6" style="opacity:0.75"><rect x="251.088" y="118.756" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="253.888" y="121.856" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">C6</text></g>
+    <g id="numero_F1" style="opacity:0.75"><rect x="74.867" y="-38.488" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="77.666" y="-35.388" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">F1</text></g>
+    <g id="numero_F2" style="opacity:0.75"><rect x="161.622" y="-38.488" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="164.422" y="-35.388" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">F2</text></g>
+    <g id="numero_F3" style="opacity:0.75"><rect x="305.31" y="7.601" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="308.11" y="10.701" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">F3</text></g>
+    <g id="numero_F4" style="opacity:0.75"><rect x="284.977" y="158.067" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="287.777" y="161.167" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">F4</text></g>
+    <g id="numero_F5" style="opacity:0.75"><rect x="34.2" y="97.067" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="37" y="100.167" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">F5</text></g>
+    <g id="numero_D1" style="opacity:0.75"><rect x="165.688" y="178.4" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="168.488" y="181.5" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">D1</text></g>
+    <g id="numero_D2" style="opacity:0.75"><rect x="83" y="178.4" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="85.8" y="181.5" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">D2</text></g>
+    <g id="numero_D4" style="opacity:0.75"><rect x="196.866" y="32.001" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="199.666" y="35.101" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">D4</text></g>
+    <g id="numero_D5" style="opacity:0.75"><rect x="196.866" y="87.172" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="199.666" y="90.272" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">D5</text></g>
+    <g id="numero_D6" style="opacity:0.75"><rect x="196.866" y="137.734" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="199.666" y="140.834" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">D6</text></g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="grille"
+     id="grille" style="display:none"
+     transform="translate(20,20)">
+    <line x1="37" y1="180.5" x2="37" y2="-36.388" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="64.111" y1="180.5" x2="64.111" y2="-36.388" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="91.222" y1="180.5" x2="91.222" y2="-36.388" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="118.333" y1="180.5" x2="118.333" y2="-36.388" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="145.444" y1="180.5" x2="145.444" y2="-36.388" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="172.555" y1="180.5" x2="172.555" y2="-36.388" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="199.666" y1="180.5" x2="199.666" y2="-36.388" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="226.777" y1="180.5" x2="226.777" y2="-36.388" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="253.888" y1="180.5" x2="253.888" y2="-36.388" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="280.999" y1="180.5" x2="280.999" y2="-36.388" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="308.11" y1="180.5" x2="308.11" y2="-36.388" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="37" y1="180.5" x2="308.11" y2="180.5" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="37" y1="153.389" x2="308.11" y2="153.389" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="37" y1="126.278" x2="308.11" y2="126.278" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="37" y1="99.167" x2="308.11" y2="99.167" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="37" y1="72.056" x2="308.11" y2="72.056" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="37" y1="44.945" x2="308.11" y2="44.945" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="37" y1="17.834" x2="308.11" y2="17.834" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="37" y1="-9.277" x2="308.11" y2="-9.277" style="stroke:#cccccc;stroke-width:0.2" />
+    <line x1="37" y1="-36.388" x2="308.11" y2="-36.388" style="stroke:#cccccc;stroke-width:0.2" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="cotes_cloisons"
+     id="cotes-cloisons" style="display:none"
+     transform="translate(20,20)">
+    <g id="cote_cloison_C1"><line x1="196.666" y1="177.788" x2="196.666" y2="-33.676" style="stroke:#7a7a7a;stroke-width:0.5" /><polygon points="196.666,177.788 197.026,176.588 196.306,176.588" style="fill:#7a7a7a;stroke:none" /><polygon points="196.666,-33.676 197.026,-32.476 196.306,-32.476" style="fill:#7a7a7a;stroke:none" /><g style="stroke:#7a7a7a;stroke-width:0.25"><line x1="199.666" y1="177.788" x2="195.166" y2="177.788" /><line x1="199.666" y1="-33.676" x2="195.166" y2="-33.676" /></g><text transform="translate(194.746,72.056) rotate(-90)" y="0.84" style="font-size:2.4px;font-family:sans-serif;text-anchor:middle;fill:#7a7a7a">7,80 m</text></g>
+    <g id="cote_cloison_C2"><line x1="200.616" y1="55.501" x2="305.398" y2="55.501" style="stroke:#7a7a7a;stroke-width:0.5" /><polygon points="200.616,55.501 201.816,55.861 201.816,55.141" style="fill:#7a7a7a;stroke:none" /><polygon points="305.398,55.501 304.198,55.861 304.198,55.141" style="fill:#7a7a7a;stroke:none" /><g style="stroke:#7a7a7a;stroke-width:0.25"><line x1="200.616" y1="58.501" x2="200.616" y2="54.001" /><line x1="305.398" y1="58.501" x2="305.398" y2="54.001" /></g><text transform="translate(253.007,53.581) rotate(0)" y="0.84" style="font-size:2.4px;font-family:sans-serif;text-anchor:middle;fill:#7a7a7a">3,86 m</text></g>
+    <g id="cote_cloison_C6"><line x1="200.616" y1="117.856" x2="305.398" y2="117.856" style="stroke:#7a7a7a;stroke-width:0.5" /><polygon points="200.616,117.856 201.816,118.216 201.816,117.496" style="fill:#7a7a7a;stroke:none" /><polygon points="305.398,117.856 304.198,118.216 304.198,117.496" style="fill:#7a7a7a;stroke:none" /><g style="stroke:#7a7a7a;stroke-width:0.25"><line x1="200.616" y1="120.856" x2="200.616" y2="116.356" /><line x1="305.398" y1="120.856" x2="305.398" y2="116.356" /></g><text transform="translate(253.007,115.936) rotate(0)" y="0.84" style="font-size:2.4px;font-family:sans-serif;text-anchor:middle;fill:#7a7a7a">3,86 m</text></g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="tableaux"
+     id="tableaux"
+     transform="translate(20,20)">
+    <rect x="-38.5" y="206" width="422" height="73" style="fill:none;stroke:#000000;stroke-width:0.8" />
+    <text x="-35.5" y="211.2" style="font-size:3.4px;font-family:sans-serif;fill:#000000;font-weight:bold">Murs (ép. en cm, longueurs en m)</text>
+    <text x="-34.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold">N°</text>
+    <text x="-26.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold">Type</text>
+    <text x="15.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold;text-anchor:end">Ép.</text>
+    <text x="27.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold;text-anchor:end">Int.</text>
+    <text x="39.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold;text-anchor:end">Ext.</text>
+    <line x1="-35.5" y1="217" x2="40.5" y2="217" style="stroke:#000000;stroke-width:0.3" />
+    <text x="-34.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">E1</text>
+    <text x="-26.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">Extérieur (béton)</text>
+    <text x="15.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">20,0</text>
+    <text x="27.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">9,80</text>
+    <text x="39.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">10,20</text>
+    <text x="-34.5" y="223.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">E2</text>
+    <text x="-26.5" y="223.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">Extérieur (béton)</text>
+    <text x="15.5" y="223.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">20,0</text>
+    <text x="27.5" y="223.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">6,36</text>
+    <text x="39.5" y="223.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">6,64</text>
+    <text x="-34.5" y="227.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">E3</text>
+    <text x="-26.5" y="227.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">Extérieur (béton)</text>
+    <text x="15.5" y="227.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">20,0</text>
+    <text x="27.5" y="227.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">2,04</text>
+    <text x="39.5" y="227.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">2,20</text>
+    <text x="-34.5" y="231.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">E4</text>
+    <text x="-26.5" y="231.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">Extérieur (béton)</text>
+    <text x="15.5" y="231.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">20,0</text>
+    <text x="27.5" y="231.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">8,36</text>
+    <text x="39.5" y="231.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">8,64</text>
+    <text x="52.5" y="211.2" style="font-size:3.4px;font-family:sans-serif;fill:#000000;font-weight:bold">Murs, suite (Int. : face intérieure ou de face à face)</text>
+    <text x="53.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold">N°</text>
+    <text x="61.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold">Type</text>
+    <text x="103.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold;text-anchor:end">Ép.</text>
+    <text x="115.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold;text-anchor:end">Int.</text>
+    <text x="127.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold;text-anchor:end">Ext.</text>
+    <line x1="52.5" y1="217" x2="128.5" y2="217" style="stroke:#000000;stroke-width:0.3" />
+    <text x="53.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">E5</text>
+    <text x="61.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">Extérieur (béton)</text>
+    <text x="103.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">20,0</text>
+    <text x="115.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">7,80</text>
+    <text x="127.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">8,20</text>
+    <text x="53.5" y="223.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">C1</text>
+    <text x="61.5" y="223.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">Cloison</text>
+    <text x="103.5" y="223.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">7,0</text>
+    <text x="115.5" y="223.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">7,80</text>
+    <text x="53.5" y="227.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">C2</text>
+    <text x="61.5" y="227.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">Cloison</text>
+    <text x="103.5" y="227.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">7,0</text>
+    <text x="115.5" y="227.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">3,86</text>
+    <text x="53.5" y="231.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">C6</text>
+    <text x="61.5" y="231.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">Cloison</text>
+    <text x="103.5" y="231.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">7,0</text>
+    <text x="115.5" y="231.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">3,86</text>
+    <text x="140.5" y="211.2" style="font-size:3.4px;font-family:sans-serif;fill:#000000;font-weight:bold">Surfaces nettes</text>
+    <text x="141.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold">Pièce</text>
+    <text x="233.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold;text-anchor:end">m²</text>
+    <line x1="140.5" y1="217" x2="234.5" y2="217" style="stroke:#000000;stroke-width:0.3" />
+    <text x="141.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">Séjour</text>
+    <text x="233.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">28,74</text>
+    <text x="141.5" y="223.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">Cuisine</text>
+    <text x="233.5" y="223.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">17,01</text>
+    <text x="141.5" y="227.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">Chambre</text>
+    <text x="233.5" y="227.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">13,01</text>
+    <text x="141.5" y="231.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">Salle de bain</text>
+    <text x="233.5" y="231.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">8,62</text>
+    <text x="141.5" y="235.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">Bureau</text>
+    <text x="233.5" y="235.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">6,94</text>
+    <text x="141.5" y="239.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold">Total (somme non arrondie)</text>
+    <text x="233.5" y="239.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold;text-anchor:end">74,31</text>
+    <text x="246.5" y="211.2" style="font-size:3.4px;font-family:sans-serif;fill:#000000;font-weight:bold">Menuiseries (ouvertures, en m)</text>
+    <text x="247.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold">Désignation</text>
+    <text x="316.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold;text-anchor:end">Larg.</text>
+    <text x="331.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold;text-anchor:end">Haut.</text>
+    <text x="333.5" y="215.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;font-weight:bold">Ouverture</text>
+    <line x1="246.5" y1="217" x2="362.5" y2="217" style="stroke:#000000;stroke-width:0.3" />
+    <text x="247.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">F1 Fenêtre, haut</text>
+    <text x="316.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">1,20</text>
+    <text x="331.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">1,00</text>
+    <text x="333.5" y="219.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">1 vantail + fixe, intérieur</text>
+    <text x="247.5" y="223.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">F2 Fenêtre, haut</text>
+    <text x="316.5" y="223.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">1,20</text>
+    <text x="331.5" y="223.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">1,20</text>
+    <text x="333.5" y="223.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">inconnue</text>
+    <text x="247.5" y="227.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">F3 Fenêtre, droite</text>
+    <text x="316.5" y="227.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">1,40</text>
+    <text x="331.5" y="227.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">1,20</text>
+    <text x="333.5" y="227.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">1 vantail + fixe, intérieur</text>
+    <text x="247.5" y="231.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">F4 Fenêtre, bas (oblique)</text>
+    <text x="316.5" y="231.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">0,99</text>
+    <text x="331.5" y="231.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">1,20</text>
+    <text x="333.5" y="231.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">1 vantail, intérieur</text>
+    <text x="247.5" y="235.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">F5 Fenêtre, gauche</text>
+    <text x="316.5" y="235.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">1,20</text>
+    <text x="331.5" y="235.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">1,20</text>
+    <text x="333.5" y="235.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">inconnue</text>
+    <text x="247.5" y="239.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">D1 Porte d'entrée, bas</text>
+    <text x="316.5" y="239.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">0,90</text>
+    <text x="331.5" y="239.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">2,04</text>
+    <text x="333.5" y="239.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">vers le haut</text>
+    <text x="247.5" y="243.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">D2 Porte-fenêtre, bas</text>
+    <text x="316.5" y="243.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">1,60</text>
+    <text x="331.5" y="243.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">2,10</text>
+    <text x="333.5" y="243.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">2 vantaux, vers le haut</text>
+    <text x="247.5" y="247.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">D4 Porte chambre</text>
+    <text x="316.5" y="247.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">0,80</text>
+    <text x="331.5" y="247.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">2,04</text>
+    <text x="333.5" y="247.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">vers la droite</text>
+    <text x="247.5" y="251.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">D5 Porte salle de bain</text>
+    <text x="316.5" y="251.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">0,73</text>
+    <text x="331.5" y="251.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">2,04</text>
+    <text x="333.5" y="251.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">vers la droite</text>
+    <text x="247.5" y="255.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">D6 Porte bureau</text>
+    <text x="316.5" y="255.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">0,80</text>
+    <text x="331.5" y="255.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000;text-anchor:end">2,04</text>
+    <text x="333.5" y="255.8" style="font-size:2.9px;font-family:sans-serif;fill:#000000">vers la droite</text>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="cartouche"
+     id="cartouche"
+     transform="translate(20,20)">
+    <rect x="-38.5" y="282" width="422" height="48" style="fill:none;stroke:#000000;stroke-width:0.8" />
+    <line x1="193.5" y1="282" x2="193.5" y2="330" style="stroke:#000000;stroke-width:0.5" />
+    <line x1="285.5" y1="282" x2="285.5" y2="330" style="stroke:#000000;stroke-width:0.5" />
+    <text x="-35.5" y="288" style="font-size:3.8px;font-family:sans-serif;fill:#000000;font-weight:bold">Légende</text>
+    <text x="-10.5" y="288" style="font-size:3.0px;font-family:sans-serif;fill:#000000">Numéros : E mur fixe, C cloison, F fenêtre, D porte</text>
+    <rect x="-35.5" y="293.5" width="10" height="5" style="fill:url(#hachure-beton);stroke:#000000;stroke-width:0.6" />
+    <text x="-22.5" y="297.3" style="font-size:3.4px;font-family:sans-serif;fill:#000000">Mur béton (fixe)</text>
+    <line x1="21" y1="296" x2="31" y2="296" style="stroke:#000000;stroke-width:0.5;stroke-width:1.9" />
+    <text x="34" y="297.3" style="font-size:3.4px;font-family:sans-serif;fill:#000000">Cloison</text>
+    <line x1="77.5" y1="296" x2="87.5" y2="296" style="stroke:#00bfff;stroke-width:1;stroke-dasharray:3,2" />
+    <text x="90.5" y="297.3" style="font-size:3.4px;font-family:sans-serif;fill:#000000">Séparation (tirets)</text>
+    <rect x="134" y="293.5" width="10" height="5" style="fill:#96237a;fill-opacity:0.12;stroke:#96237a;stroke-width:0.4" />
+    <text x="147" y="297.3" style="font-size:3.4px;font-family:sans-serif;fill:#000000">Équipement (emprise)</text>
+    <g style="fill:none;stroke:#000000;stroke-width:0.5"><line x1="-33.5" y1="308.5" x2="-33.5" y2="303.5" /><path d="M -33.5,303.5 A 5,5 0 0 1 -28.5,308.5" /><line x1="-33.5" y1="308.5" x2="-28.5" y2="308.5" /></g>
+    <text x="-22.5" y="307.3" style="font-size:3.4px;font-family:sans-serif;fill:#000000">Porte (sens d'ouverture)</text>
+    <rect x="21" y="303.5" width="10" height="5" style="fill:#e07b00;fill-opacity:0.12;stroke:#e07b00;stroke-width:0.4" />
+    <text x="34" y="307.3" style="font-size:3.4px;font-family:sans-serif;fill:#000000">Mobilier (taille exacte)</text>
+    <g transform="translate(79.5,303) scale(0.25)" style="fill:#a07800;stroke:#a07800;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M12 22v-5" />
+  <path d="M15 8V2" />
+  <path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" />
+  <path d="M9 8V2" /></g>
+    <text x="90.5" y="307.3" style="font-size:3.4px;font-family:sans-serif;fill:#000000">Prise, tableau électrique</text>
+    <g transform="translate(136,303) scale(0.25)" style="fill:none;stroke:#a07800;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><circle cx="15" cy="12" r="3" />
+  <rect width="20" height="14" x="2" y="5" rx="7" /></g>
+    <text x="147" y="307.3" style="font-size:3.4px;font-family:sans-serif;fill:#000000">Interrupteur</text>
+    <g transform="translate(-33.5,313) scale(0.25)" style="fill:#a07800;stroke:#a07800;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" /></g>
+    <text x="-22.5" y="315.4" style="font-size:3.4px;font-family:sans-serif;fill:#000000">Point lumineux</text>
+    <text x="-22.5" y="319.4" style="font-size:2.8px;font-family:sans-serif;fill:#000000">F fixe</text>
+    <line x1="21" y1="316" x2="31" y2="316" style="fill:none;stroke:#a07800;stroke-width:0.35;stroke-dasharray:1.5,1" />
+    <text x="34" y="317.3" style="font-size:3.4px;font-family:sans-serif;fill:#000000">Lien interrupteur - lampe</text>
+    <text x="197.5" y="288" style="font-size:3.8px;font-family:sans-serif;fill:#000000;font-weight:bold">Échelle graphique</text>
+    <rect x="201.5" y="295" width="13.556" height="2.2" style="fill:#000000;stroke:#000000;stroke-width:0.4" /><rect x="215.055" y="295" width="13.556" height="2.2" style="fill:#ffffff;stroke:#000000;stroke-width:0.4" /><rect x="228.611" y="295" width="13.556" height="2.2" style="fill:#000000;stroke:#000000;stroke-width:0.4" /><rect x="242.166" y="295" width="13.556" height="2.2" style="fill:#ffffff;stroke:#000000;stroke-width:0.4" /><text x="201.5" y="301.4" style="font-size:3.4px;font-family:sans-serif;text-anchor:middle;fill:#000000">0</text><text x="228.611" y="301.4" style="font-size:3.4px;font-family:sans-serif;text-anchor:middle;fill:#000000">1</text><text x="255.722" y="301.4" style="font-size:3.4px;font-family:sans-serif;text-anchor:middle;fill:#000000">2 m</text>
+    <text x="288.5" y="289.5" style="font-size:5.4px;font-family:sans-serif;fill:#000000;font-weight:bold">Appartement d'exemple</text>
+    <text x="288.5" y="295" style="font-size:4.0px;font-family:sans-serif;fill:#000000">Plan futur</text>
+    <text x="288.5" y="300.5" style="font-size:3.6px;font-family:sans-serif;fill:#000000">Surface totale : 74,31 m²</text>
+    <text x="288.5" y="305" style="font-size:3.6px;font-family:sans-serif;fill:#000000">Date : 01/01/2027</text>
+    <text x="288.5" y="310.5" style="font-size:2.8px;font-family:sans-serif;fill:#000000">Logement fictif, dessiné pour montrer l'outil.</text>
+  </g>
+</svg>

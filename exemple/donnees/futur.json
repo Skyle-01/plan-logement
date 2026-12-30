@@ -1,0 +1,68 @@
+{
+  "base": "actuel.json",
+  "axes": {"y": {"C6": 2.2}},
+  "cloisons": [
+    ["C1", "haut", "C1", "bas", "C1"],
+    ["C1", "C2", "droite", "C2", "C2"],
+    ["C1", "C6", "droite", "C6", "C6"]
+  ],
+  "faux_murs": [["gauche", "C4", "C1", "C4", "tirets"]],
+  "portes": [
+    {"id": "porte_chambre", "numero": "D4", "charniere": ["C1", 5.0], "autre": ["C1", 5.8], "ouvre": "est"},
+    {"id": "porte_salle_de_bain", "numero": "D5", "charniere": ["C1", 3.0], "autre": ["C1", 3.73], "ouvre": "est"},
+    {"id": "porte_bureau", "numero": "D6", "charniere": ["C1", 1.9], "autre": ["C1", 1.1], "ouvre": "est"}
+  ],
+  "hauteurs_menuiseries": {
+    "F1": {"allege_m": 1.1, "linteau_m": 2.1},
+    "F2": {"allege_m": 0.9, "linteau_m": 2.1},
+    "F3": {"allege_m": 0.9, "linteau_m": 2.1},
+    "F4": {"allege_m": 0.9, "linteau_m": 2.1},
+    "F5": {"allege_m": 0.9, "linteau_m": 2.1},
+    "D1": {"linteau_m": 2.04},
+    "D2": {"linteau_m": 2.1},
+    "D4": {"linteau_m": 2.04},
+    "D5": {"linteau_m": 2.04},
+    "D6": {"linteau_m": 2.04}
+  },
+  "sols_carrelage": ["cuisine", "sdb"],
+  "plans_de_travail": [
+    {"id": "plan_de_travail", "etiquette": "", "dimensions": "", "hauteur_m": 0.9, "polygone": [[0.1, "haut-0.1"], [3.1, "haut-0.1"], [3.1, "haut-0.7"], [0.1, "haut-0.7"]]}
+  ],
+  "equipements": [
+    {"id": "refrigerateur", "etiquette": "frigo", "dimensions": "60 x 60", "hauteur_m": 1.8, "polygone": [[3.1, "haut-0.1"], [3.7, "haut-0.1"], [3.7, "haut-0.7"], [3.1, "haut-0.7"]]},
+    {"id": "baignoire", "etiquette": "baignoire", "dimensions": "170 x 70", "hauteur_m": 0.55, "polygone": [["droite-1.8", "C2-0.035"], ["droite-0.1", "C2-0.035"], ["droite-0.1", "C2-0.735"], ["droite-1.8", "C2-0.735"]]},
+    {"id": "vasque", "etiquette": "vasque", "dimensions": "80 x 46", "hauteur_m": 0.85, "polygone": [[8.2, "C6+0.035"], [9.0, "C6+0.035"], [9.0, "C6+0.495"], [8.2, "C6+0.495"]]}
+  ],
+  "mobilier": [
+    {"id": "table", "etiquette": "table", "dimensions": "160 x 90", "hauteur_m": 0.75, "polygone": [[2.6, 6.4], [4.2, 6.4], [4.2, 5.5], [2.6, 5.5]]},
+    {"id": "canape", "etiquette": "canapé", "dimensions": "90 x 220", "hauteur_m": 0.8, "polygone": [["gauche+0.1", 4.1], ["gauche+1.0", 4.1], ["gauche+1.0", 1.9], ["gauche+0.1", 1.9]]},
+    {"id": "lit", "etiquette": "lit", "dimensions": "160 x 200", "hauteur_m": 0.5, "polygone": [[7.2, "haut-0.1"], [8.8, "haut-0.1"], [8.8, "haut-2.1"], [7.2, "haut-2.1"]]},
+    {"id": "bureau", "etiquette": "bureau", "dimensions": "140 x 70", "hauteur_m": 0.75, "polygone": [[7.2, "C6-0.035"], [8.6, "C6-0.035"], [8.6, "C6-0.735"], [7.2, "C6-0.735"]]}
+  ],
+  "luminaires_fixes": [
+    ["sejour_plafonnier", 3.0, 2.4]
+  ],
+  "electricite": [
+    ["interrupteur", "sejour_interrupteur", "C1-0.035", 0.8],
+    ["prise", "sejour_prise", "C1-0.035", 2.4, 2],
+    ["prise", "chambre_prise", "C1+0.035", 7.0],
+    ["prise", "bureau_prise", 7.6, "C6-0.035"]
+  ],
+  "commandes": {"sejour_interrupteur": ["sejour_plafonnier"]},
+  "couloirs": [{"nom": "entre la table et le plan de travail", "mesure": [2.8, 6.3, 2.8, 7.5]}],
+  "cotes_interieures": [
+    {"point": [7.6, 4.9], "sens": "horizontale"},
+    {"point": [7.1, 3.6], "sens": "verticale"}
+  ],
+  "vues": {
+    "architecte": ["faux-murs", "murs", "cloisons", "fenetres", "portes", "surfaces", "cotes", "numeros-murs", "cotes-cloisons", "tableaux", "cartouche"]
+  },
+  "cartouche": {"titre": "Appartement d'exemple", "sous_titre": "Plan futur", "sous_titres_vues": {"architecte": "Plan futur : cloisons et cotes"}, "date": "01/01/2027", "note": "Logement fictif, dessiné pour montrer l'outil."},
+  "pieces": {
+    "sejour": {"nom": "Séjour", "genre": "piece", "point": [3.2, 3.0]},
+    "cuisine": {"nom": "Cuisine", "genre": "piece", "point": [1.6, 5.4]},
+    "chambre": {"nom": "Chambre", "genre": "piece", "point": [8.0, 5.3]},
+    "sdb": {"nom": "Salle de bain", "genre": "piece", "point": [8.2, 3.2]},
+    "bureau": {"nom": "Bureau", "genre": "piece", "point": [7.5, 1.2]}
+  }
+}

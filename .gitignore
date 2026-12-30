@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+# le PDF porte une date de creation : il change a chaque generation
+*.pdf

@@ -1,0 +1,59 @@
+{
+  "axes": {
+    "x": {"gauche": 0.0, "droite": 10.0, "C1": 6.0, "C5": 3.5},
+    "y": {"bas": 0.0, "haut": 8.0, "C2": 4.5, "C3": 2.6, "C4": 5.0}
+  },
+  "epaisseur_cloisons_m": 0.07,
+  "hauteur_plafond_m": 2.50,
+  "fixes": ["contour", "fenetres", "portes_fixes"],
+  "contour": [
+    ["gauche", "haut"],
+    ["droite", "haut"],
+    ["droite", 1.5],
+    [8.5, "bas"],
+    ["gauche", "bas"]
+  ],
+  "fenetres": [
+    {"numero": "F1", "debut": [0.9, "haut"], "fin": [2.1, "haut"]},
+    {"numero": "F2", "debut": [4.1, "haut"], "fin": [5.3, "haut"]},
+    {"numero": "F3", "debut": ["droite", 7.0], "fin": ["droite", 5.6]},
+    {"numero": "F4", "debut": [9.6, 1.1], "fin": [8.9, 0.4]},
+    {"numero": "F5", "debut": ["gauche", 2.4], "fin": ["gauche", 3.6]}
+  ],
+  "ouvrants_fenetres": {
+    "F1": {"gonds": "debut", "largeur_m": 0.6},
+    "F3": {"gonds": "fin", "largeur_m": 0.7},
+    "F4": {"gonds": "debut"}
+  },
+  "portes_fixes": [
+    {"id": "porte_entree", "numero": "D1", "nom": "Porte d'entrée, bas", "debut": [4.4, "bas"], "fin": [5.3, "bas"], "gonds": "fin", "ouvre": "nord"},
+    {"id": "porte_fenetre", "numero": "D2", "nom": "Porte-fenêtre, bas", "debut": [1.0, "bas"], "fin": [2.6, "bas"], "gonds": "deux", "ouvre": "nord", "vitree": true}
+  ],
+  "cloisons": [
+    ["C1", "haut", "C1", "bas", "C1"],
+    ["C1", "C2", "droite", "C2", "C2"],
+    ["C1", "C3", "droite", "C3", "C3"],
+    ["gauche", "C4", "C5", "C4", "C4"],
+    ["C5", "haut", "C5", "C4", "C5"]
+  ],
+  "portes": [
+    {"id": "porte_cuisine", "numero": "D3", "charniere": [2.4, "C4"], "autre": [3.2, "C4"], "ouvre": "nord"},
+    {"id": "porte_chambre", "numero": "D4", "charniere": ["C1", 5.0], "autre": ["C1", 5.8], "ouvre": "est"},
+    {"id": "porte_salle_de_bain", "numero": "D5", "charniere": ["C1", 3.0], "autre": ["C1", 3.73], "ouvre": "est"},
+    {"id": "porte_bureau", "numero": "D6", "charniere": ["C1", 1.9], "autre": ["C1", 1.1], "ouvre": "est"}
+  ],
+  "cotes_interieures": [
+    {"point": [3.0, 4.6], "sens": "horizontale"},
+    {"point": [7.6, 5.2], "sens": "horizontale"},
+    {"point": [4.75, 5.4], "sens": "verticale"}
+  ],
+  "tableaux": true,
+  "cartouche": {"titre": "Appartement d'exemple", "sous_titre": "Plan actuel", "date": "01/01/2027", "note": "Logement fictif, dessiné pour montrer l'outil."},
+  "pieces": {
+    "sejour": {"nom": "Séjour", "genre": "piece", "point": [3.2, 2.6]},
+    "cuisine": {"nom": "Cuisine", "genre": "piece", "point": [1.7, 6.4]},
+    "chambre": {"nom": "Chambre", "genre": "piece", "point": [8.0, 6.3]},
+    "sdb": {"nom": "Salle de bain", "genre": "piece", "point": [8.2, 3.5]},
+    "bureau": {"nom": "Bureau", "genre": "piece", "point": [7.8, 1.5]}
+  }
+}

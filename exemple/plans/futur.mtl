@@ -1,0 +1,24 @@
+newmtl mur
+Kd 0.8000 0.8000 0.7800
+newmtl coupe
+Kd 0.0300 0.0300 0.0300
+newmtl plafond
+Kd 0.8500 0.8500 0.8500
+newmtl menuiserie
+Kd 0.9000 0.9000 0.9000
+newmtl verre
+Kd 0.8000 0.9000 0.9500
+newmtl sol_parquet
+Kd 0.4000 0.2200 0.1000
+newmtl sol_carrelage
+Kd 0.5500 0.5500 0.5500
+newmtl plan_de_travail
+Kd 0.5000 0.3600 0.2200
+newmtl equipement
+Kd 0.9000 0.9000 0.9000
+newmtl meuble
+Kd 0.3500 0.3500 0.3700
+newmtl appareillage
+Kd 0.9000 0.9000 0.9000
+newmtl plafonnier
+Kd 0.9000 0.9000 0.9000

@@ -1,0 +1,71 @@
+{
+  "surface_totale_m2": 73.87,
+  "echelle_px_par_m": 27.11,
+  "epaisseur_murs_m": 0.2,
+  "epaisseur_cloisons_m": 0.07,
+  "nombre_de_pieces": 5,
+  "nombre_de_couloirs": 0,
+  "pieces": [
+    {
+      "nom": "Séjour",
+      "genre": "piece",
+      "surface_m2": 35.67
+    },
+    {
+      "nom": "Cuisine",
+      "genre": "piece",
+      "surface_m2": 9.64
+    },
+    {
+      "nom": "Chambre",
+      "genre": "piece",
+      "surface_m2": 13.01
+    },
+    {
+      "nom": "Salle de bain",
+      "genre": "piece",
+      "surface_m2": 7.07
+    },
+    {
+      "nom": "Bureau",
+      "genre": "piece",
+      "surface_m2": 8.49
+    }
+  ],
+  "zones_hors_total": [],
+  "contour_face_interieure_m": [
+    9.8,
+    6.36,
+    2.04,
+    8.36,
+    7.8
+  ],
+  "nombre_de_fenetres": 5,
+  "fenetres": [
+    {
+      "numero": 1,
+      "facade": "haut",
+      "longueur_m": 1.2
+    },
+    {
+      "numero": 2,
+      "facade": "haut",
+      "longueur_m": 1.2
+    },
+    {
+      "numero": 3,
+      "facade": "droite",
+      "longueur_m": 1.4
+    },
+    {
+      "numero": 4,
+      "facade": "bas (oblique)",
+      "longueur_m": 0.99
+    },
+    {
+      "numero": 5,
+      "facade": "gauche",
+      "longueur_m": 1.2
+    }
+  ]
+}

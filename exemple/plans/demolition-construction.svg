@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="430"
+   height="394"
+   viewBox="-22.5 -40 430 394"
+   version="1.1"
+   id="svg138"
+   sodipodi:docname="demolition-construction.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs142">
+
+  </defs>
+  <sodipodi:namedview
+     id="namedview140"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:current-layer="murs" />
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="murs"
+     id="murs"
+     transform="translate(20,20)">
+    <pattern id="hachure-beton" patternUnits="userSpaceOnUse" width="2.4" height="2.4" patternTransform="rotate(45)"><rect width="2.4" height="2.4" style="fill:#ffffff" /><line x1="0" y1="0" x2="0" y2="2.4" style="stroke:#000000;stroke-width:0.5" /></pattern><path id="contour" d="M 34.289,-39.099 34.289,183.211 268.566,183.211 310.821,140.956 310.821,-39.099 Z M 39.711,-33.677 305.399,-33.677 305.399,138.711 266.321,177.789 39.711,177.789 Z" style="fill:url(#hachure-beton);fill-rule:evenodd;stroke:#000000;stroke-width:0.6;stroke-linejoin:miter" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="fenetres"
+     id="fenetres"
+     transform="translate(20,20)">
+    <g id="fenetre1" style="fill:#ffffff;stroke:#000000;stroke-width:1"><polygon points="61.4,-33.677 93.933,-33.677 93.933,-39.099 61.4,-39.099" /><line x1="61.4" y1="-36.388" x2="93.933" y2="-36.388" /></g>
+    <g id="fenetre2" style="fill:#ffffff;stroke:#000000;stroke-width:1"><polygon points="148.155,-33.677 180.688,-33.677 180.688,-39.099 148.155,-39.099" /><line x1="148.155" y1="-36.388" x2="180.688" y2="-36.388" /></g>
+    <g id="fenetre3" style="fill:#ffffff;stroke:#000000;stroke-width:1"><polygon points="305.399,-9.277 305.399,28.678 310.821,28.678 310.821,-9.277" /><line x1="308.11" y1="-9.277" x2="308.11" y2="28.678" /></g>
+    <g id="fenetre4" style="fill:#ffffff;stroke:#000000;stroke-width:1"><polygon points="295.349,148.761 276.371,167.739 280.205,171.573 299.183,152.595" /><line x1="297.266" y1="150.678" x2="278.288" y2="169.656" /></g>
+    <g id="fenetre5" style="fill:#ffffff;stroke:#000000;stroke-width:1"><polygon points="39.711,115.434 39.711,82.9 34.289,82.9 34.289,115.434" /><line x1="37" y1="115.434" x2="37" y2="82.9" /></g>
+    <g id="vantailF1" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="61.4" y1="-36.388" x2="61.4" y2="-20.121" /><path d="M 77.666,-36.388 A 16.267,16.267 0 0 1 61.4,-20.121" /></g>
+    <g id="vantailF3" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="308.11" y1="28.678" x2="289.132" y2="28.678" /><path d="M 308.11,9.701 A 18.978,18.978 0 0 0 289.132,28.678" /></g>
+    <g id="vantailF4" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="297.266" y1="150.678" x2="278.288" y2="131.7" /><path d="M 278.288,169.656 A 26.839,26.839 0 0 1 278.288,131.7" /></g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="portes"
+     id="portes"
+     transform="translate(20,20)">
+    <rect x="156.288" y="177.789" width="24.4" height="5.422" style="fill:#ffffff;stroke:#000000;stroke-width:1" />
+    <g id="fenetre6" style="fill:#ffffff;stroke:#000000;stroke-width:1"><polygon points="64.111,183.211 107.489,183.211 107.489,177.789 64.111,177.789" /><line x1="64.111" y1="180.5" x2="107.489" y2="180.5" /></g>
+    <g id="porte1" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="180.688" y1="180.5" x2="180.688" y2="156.1" /><path d="M 180.688,156.1 A 24.4,24.4 0 0 0 156.288,180.5" /></g>
+    <g id="porte2" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="64.111" y1="180.5" x2="64.111" y2="158.811" /><path d="M 64.111,158.811 A 21.689,21.689 0 0 1 85.8,180.5" /></g>
+    <g id="porte3" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="107.489" y1="180.5" x2="107.489" y2="158.811" /><path d="M 107.489,158.811 A 21.689,21.689 0 0 0 85.8,180.5" /></g>
+    <rect x="102.066" y="43.696" width="21.689" height="2.498" style="fill:#ffffff;stroke:none" /><g id="porte_cuisine" style="fill:none;stroke:#a67c00;stroke-width:1;stroke-linecap:butt"><line x1="102.066" y1="44.945" x2="102.066" y2="23.256" /><path d="M 123.755,44.945 A 21.689,21.689 0 0 0 102.066,23.256" /></g>
+    <rect x="198.417" y="23.256" width="2.498" height="21.689" style="fill:#ffffff;stroke:none" /><g id="porte_chambre" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="199.666" y1="44.945" x2="221.355" y2="44.945" /><path d="M 199.666,23.256 A 21.689,21.689 0 0 1 221.355,44.945" /></g>
+    <rect x="198.417" y="79.376" width="2.498" height="19.791" style="fill:#ffffff;stroke:none" /><g id="porte_salle_de_bain" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="199.666" y1="99.167" x2="219.457" y2="99.167" /><path d="M 199.666,79.376 A 19.791,19.791 0 0 1 219.457,99.167" /></g>
+    <rect x="198.417" y="128.989" width="2.498" height="21.689" style="fill:#ffffff;stroke:none" /><g id="porte_bureau" style="fill:none;stroke:#000000;stroke-width:1;stroke-linecap:butt"><line x1="199.666" y1="128.989" x2="221.355" y2="128.989" /><path d="M 199.666,150.678 A 21.689,21.689 0 0 0 221.355,128.989" /></g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="a demolir"
+     id="demolir"
+     transform="translate(20,20)">
+    <path id="murs-demolir" d="M 198.867,110.81 305.249,110.81 305.249,109.212 198.867,109.212 Z M 132.688,-33.527 131.089,-33.527 131.089,44.146 123.905,44.146 123.905,45.744 132.688,45.744 Z M 101.916,45.744 101.916,44.146 39.861,44.146 39.861,45.744 Z" style="fill:#ffd500;fill-rule:evenodd;stroke:#a67c00;stroke-width:0.3;stroke-linejoin:miter" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="a creer"
+     id="creer"
+     transform="translate(20,20)">
+    <path id="murs-creer" d="M 198.867,120.057 198.867,121.655 305.249,121.655 305.249,120.057 Z" style="fill:#1e9e3a;fill-rule:evenodd;stroke:#1e9e3a;stroke-width:0.3;stroke-linejoin:miter" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="conserves"
+     id="conserve"
+     transform="translate(20,20)">
+    <path id="murs-conserve" d="M 200.465,45.095 198.867,45.095 198.867,79.226 200.465,79.226 200.465,59.3 305.249,59.3 305.249,57.702 200.465,57.702 Z M 198.867,23.106 200.465,23.106 200.465,-33.527 198.867,-33.527 Z M 198.867,128.839 200.465,128.839 200.465,99.317 198.867,99.317 Z M 198.867,177.639 200.465,177.639 200.465,150.828 198.867,150.828 Z" style="fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.3;stroke-linejoin:miter" />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="reperes"
+     id="reperes"
+     transform="translate(20,20)">
+
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="pieces du plan futur"
+     id="pieces"
+     transform="translate(20,20)">
+    <text x="123.755" y="99.167" style="font-size:4.4px;font-family:sans-serif;text-anchor:middle;fill:#8c8c8c">Séjour</text>
+    <text x="80.378" y="34.101" style="font-size:4.4px;font-family:sans-serif;text-anchor:middle;fill:#8c8c8c">Cuisine</text>
+    <text x="253.888" y="36.812" style="font-size:4.4px;font-family:sans-serif;text-anchor:middle;fill:#8c8c8c">Chambre</text>
+    <text x="259.31" y="93.745" style="font-size:4.4px;font-family:sans-serif;text-anchor:middle;fill:#8c8c8c">Salle de bain</text>
+    <text x="240.333" y="147.967" style="font-size:4.4px;font-family:sans-serif;text-anchor:middle;fill:#8c8c8c">Bureau</text>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="cotes"
+     id="cotes"
+     transform="translate(20,20)">
+    <g id="cote1"><line x1="39.711" y1="-46.099" x2="305.399" y2="-46.099" style="stroke:#000000;stroke-width:0.5" /><polygon points="39.711,-46.099 42.111,-45.379 42.111,-46.819" style="fill:#000000;stroke:none" /><polygon points="305.399,-46.099 302.999,-45.379 302.999,-46.819" style="fill:#000000;stroke:none" /><g style="stroke:#000000;stroke-width:0.25"><line x1="39.711" y1="-33.677" x2="39.711" y2="-47.599" /><line x1="305.399" y1="-33.677" x2="305.399" y2="-47.599" /></g><text transform="translate(172.555,-50.499) rotate(-0)" y="1.925" style="font-size:5.5px;font-family:sans-serif;text-anchor:middle;fill:#000000">9,80 m</text></g>
+    <g id="cote2"><line x1="317.821" y1="-33.677" x2="317.821" y2="138.711" style="stroke:#000000;stroke-width:0.5" /><polygon points="317.821,-33.677 317.101,-31.277 318.541,-31.277" style="fill:#000000;stroke:none" /><polygon points="317.821,138.711 317.101,136.311 318.541,136.311" style="fill:#000000;stroke:none" /><g style="stroke:#000000;stroke-width:0.25"><line x1="305.399" y1="-33.677" x2="319.321" y2="-33.677" /><line x1="305.399" y1="138.711" x2="319.321" y2="138.711" /></g><text transform="translate(322.221,52.517) rotate(-90)" y="1.925" style="font-size:5.5px;font-family:sans-serif;text-anchor:middle;fill:#000000">6,36 m</text></g>
+    <g id="cote3"><line x1="314.183" y1="147.494" x2="275.104" y2="186.573" style="stroke:#000000;stroke-width:0.5" /><polygon points="314.183,147.494 311.977,148.682 312.995,149.7" style="fill:#000000;stroke:none" /><polygon points="275.104,186.573 276.292,184.367 277.31,185.385" style="fill:#000000;stroke:none" /><g style="stroke:#000000;stroke-width:0.25"><line x1="305.399" y1="138.711" x2="315.243" y2="148.555" /><line x1="266.321" y1="177.789" x2="276.165" y2="187.633" /></g><text transform="translate(297.755,170.145) rotate(-45)" y="1.925" style="font-size:5.5px;font-family:sans-serif;text-anchor:middle;fill:#000000">2,04 m</text></g>
+    <g id="cote4"><line x1="266.321" y1="190.211" x2="39.711" y2="190.211" style="stroke:#000000;stroke-width:0.5" /><polygon points="266.321,190.211 263.921,189.491 263.921,190.931" style="fill:#000000;stroke:none" /><polygon points="39.711,190.211 42.111,189.491 42.111,190.931" style="fill:#000000;stroke:none" /><g style="stroke:#000000;stroke-width:0.25"><line x1="266.321" y1="177.789" x2="266.321" y2="191.711" /><line x1="39.711" y1="177.789" x2="39.711" y2="191.711" /></g><text transform="translate(153.016,194.611) rotate(0)" y="1.925" style="font-size:5.5px;font-family:sans-serif;text-anchor:middle;fill:#000000">8,36 m</text></g>
+    <g id="cote5"><line x1="27.289" y1="177.789" x2="27.289" y2="-33.677" style="stroke:#000000;stroke-width:0.5" /><polygon points="27.289,177.789 28.009,175.389 26.569,175.389" style="fill:#000000;stroke:none" /><polygon points="27.289,-33.677 28.009,-31.277 26.569,-31.277" style="fill:#000000;stroke:none" /><g style="stroke:#000000;stroke-width:0.25"><line x1="39.711" y1="177.789" x2="25.789" y2="177.789" /><line x1="39.711" y1="-33.677" x2="25.789" y2="-33.677" /></g><text transform="translate(22.889,72.056) rotate(-90)" y="1.925" style="font-size:5.5px;font-family:sans-serif;text-anchor:middle;fill:#000000">7,80 m</text></g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="numeros des murs, portes et fenetres du plan futur"
+     id="numeros-murs"
+     transform="translate(20,20)">
+    <g id="numero_E1" style="opacity:0.75"><rect x="169.755" y="-38.488" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="172.555" y="-35.388" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">E1</text></g>
+    <g id="numero_E2" style="opacity:0.75"><rect x="305.31" y="49.623" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="308.11" y="52.723" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">E2</text></g>
+    <g id="numero_E3" style="opacity:0.75"><rect x="284.977" y="158.067" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="287.777" y="161.167" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">E3</text></g>
+    <g id="numero_E4" style="opacity:0.75"><rect x="149.422" y="178.4" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="152.222" y="181.5" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">E4</text></g>
+    <g id="numero_E5" style="opacity:0.75"><rect x="34.2" y="69.956" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="37" y="73.056" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">E5</text></g>
+    <g id="numero_C1" style="opacity:0.75"><rect x="196.866" y="69.956" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="199.666" y="73.056" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">C1</text></g>
+    <g id="numero_C2" style="opacity:0.75"><rect x="251.088" y="56.401" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="253.888" y="59.501" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">C2</text></g>
+    <g id="numero_C6" style="opacity:0.75"><rect x="251.088" y="118.756" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="253.888" y="121.856" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">C6</text></g>
+    <g id="numero_F1" style="opacity:0.75"><rect x="74.867" y="-38.488" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="77.666" y="-35.388" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">F1</text></g>
+    <g id="numero_F2" style="opacity:0.75"><rect x="161.622" y="-38.488" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="164.422" y="-35.388" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">F2</text></g>
+    <g id="numero_F3" style="opacity:0.75"><rect x="305.31" y="7.601" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="308.11" y="10.701" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">F3</text></g>
+    <g id="numero_F4" style="opacity:0.75"><rect x="284.977" y="158.067" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="287.777" y="161.167" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">F4</text></g>
+    <g id="numero_F5" style="opacity:0.75"><rect x="34.2" y="97.067" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="37" y="100.167" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">F5</text></g>
+    <g id="numero_D1" style="opacity:0.75"><rect x="165.688" y="178.4" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="168.488" y="181.5" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">D1</text></g>
+    <g id="numero_D2" style="opacity:0.75"><rect x="83" y="178.4" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="85.8" y="181.5" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">D2</text></g>
+    <g id="numero_D4" style="opacity:0.75"><rect x="196.866" y="32.001" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="199.666" y="35.101" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">D4</text></g>
+    <g id="numero_D5" style="opacity:0.75"><rect x="196.866" y="87.172" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="199.666" y="90.272" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">D5</text></g>
+    <g id="numero_D6" style="opacity:0.75"><rect x="196.866" y="137.734" width="5.6" height="4.2" rx="0.8" style="fill:#ffffff;stroke:#8c8c8c;stroke-width:0.2" /><text x="199.666" y="140.834" style="font-size:2.8px;font-family:sans-serif;text-anchor:middle;fill:#777777">D6</text></g>
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="cartouche"
+     id="cartouche"
+     transform="translate(20,20)">
+    <rect x="-38.5" y="282" width="422" height="48" style="fill:none;stroke:#000000;stroke-width:0.8" />
+    <line x1="193.5" y1="282" x2="193.5" y2="330" style="stroke:#000000;stroke-width:0.5" />
+    <line x1="285.5" y1="282" x2="285.5" y2="330" style="stroke:#000000;stroke-width:0.5" />
+    <text x="-35.5" y="288" style="font-size:3.8px;font-family:sans-serif;fill:#000000;font-weight:bold">Légende</text>
+    <text x="-10.5" y="288" style="font-size:3.0px;font-family:sans-serif;fill:#000000">Numéros : E mur fixe, C cloison, F fenêtre, D porte</text>
+    <rect x="-35.5" y="295" width="10" height="2" style="fill:#ffd500;stroke:#a67c00;stroke-width:0.3" />
+    <text x="-22.5" y="297.3" style="font-size:3.4px;font-family:sans-serif;fill:#000000">À démolir</text>
+    <line x1="21" y1="296" x2="31" y2="296" style="stroke:#1e9e3a;stroke-width:1.9" />
+    <text x="34" y="297.3" style="font-size:3.4px;font-family:sans-serif;fill:#000000">À créer</text>
+    <line x1="77.5" y1="296" x2="87.5" y2="296" style="stroke:#000000;stroke-width:0.5;stroke-width:1.9" />
+    <text x="90.5" y="297.3" style="font-size:3.4px;font-family:sans-serif;fill:#000000">Cloison conservée</text>
+    <rect x="134" y="293.5" width="10" height="5" style="fill:url(#hachure-beton);stroke:#000000;stroke-width:0.6" />
+    <text x="147" y="297.3" style="font-size:3.4px;font-family:sans-serif;fill:#000000">Mur béton (fixe)</text>
+    <g style="fill:none;stroke:#000000;stroke-width:0.5"><line x1="-33.5" y1="308.5" x2="-33.5" y2="303.5" /><path d="M -33.5,303.5 A 5,5 0 0 1 -28.5,308.5" /><line x1="-33.5" y1="308.5" x2="-28.5" y2="308.5" /></g>
+    <text x="-22.5" y="307.3" style="font-size:3.4px;font-family:sans-serif;fill:#000000">Porte (sens d'ouverture)</text>
+    <text x="197.5" y="288" style="font-size:3.8px;font-family:sans-serif;fill:#000000;font-weight:bold">Échelle graphique</text>
+    <rect x="201.5" y="295" width="13.556" height="2.2" style="fill:#000000;stroke:#000000;stroke-width:0.4" /><rect x="215.055" y="295" width="13.556" height="2.2" style="fill:#ffffff;stroke:#000000;stroke-width:0.4" /><rect x="228.611" y="295" width="13.556" height="2.2" style="fill:#000000;stroke:#000000;stroke-width:0.4" /><rect x="242.166" y="295" width="13.556" height="2.2" style="fill:#ffffff;stroke:#000000;stroke-width:0.4" /><text x="201.5" y="301.4" style="font-size:3.4px;font-family:sans-serif;text-anchor:middle;fill:#000000">0</text><text x="228.611" y="301.4" style="font-size:3.4px;font-family:sans-serif;text-anchor:middle;fill:#000000">1</text><text x="255.722" y="301.4" style="font-size:3.4px;font-family:sans-serif;text-anchor:middle;fill:#000000">2 m</text>
+    <text x="288.5" y="289.5" style="font-size:5.4px;font-family:sans-serif;fill:#000000;font-weight:bold">Appartement d'exemple</text>
+    <text x="288.5" y="295" style="font-size:4.0px;font-family:sans-serif;fill:#000000">Plan de démolition et de construction</text>
+    <text x="288.5" y="300.5" style="font-size:3.6px;font-family:sans-serif;fill:#000000">Surface totale : 74,31 m²</text>
+    <text x="288.5" y="305" style="font-size:3.6px;font-family:sans-serif;fill:#000000">Date : 01/01/2027</text>
+    <text x="288.5" y="310.5" style="font-size:2.8px;font-family:sans-serif;fill:#000000">Logement fictif, dessiné pour montrer l'outil.</text>
+  </g>
+</svg>

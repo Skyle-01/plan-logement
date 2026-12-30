@@ -11,7 +11,7 @@ from typing import NamedTuple
 import pytest
 
 from depot import objet_d_essai, piece_d_essai
-from plan_logement.rendu.formes import FORMES
+from plan_logement.rendu.formes import FORMES, PLANCHE_M
 from plan_logement.rendu.maquette import palette
 from plan_logement.rendu.volumes import Face, Objet
 
@@ -154,3 +154,32 @@ def test_un_dressing_ouvert_a_ses_portes_et_ses_tiroirs_dans_la_piece(tmp_path: 
     assert Y + profondeur + 0.9 * porte < nord < Y + profondeur + porte + 0.01  # une porte ouverte a 75 degres
     assert sud > Y and ouest == pytest.approx(X, abs=0.01) and est == pytest.approx(X + largeur, abs=0.01)
     assert volume(objets["essai_facades_ouvertes"].faces) == pytest.approx(volume(objets["essai_facades_fermees"].faces))
+
+
+def bibliotheque_a_une_case(dossier: Path, x: float, largeur: float, case: list[float]) -> list[Objet]:
+    """Les objets d'une bibliotheque de 1,07 m de haut et 37 cm de profond, au coin sud-ouest (x, Y), avec la seule case donnee."""
+    objet = objet_d_essai("essai", x, Y, largeur, 0.37, forme="bibliotheque", hauteur_m=1.07, cases=[case])
+    objet["polygone"].reverse()  # le polygone commence par la face avant et tourne dans le sens des aiguilles d'une montre
+    plan = piece_d_essai(dossier, equipements=[objet])
+    return FORMES["bibliotheque"](plan.equipements[0], plan, PLAFOND_M)
+
+
+@pytest.mark.parametrize("x", [0.5, 1.0, 1.37])
+def test_une_case_qui_finit_au_bord_d_une_bibliotheque_a_des_planches_de_bord_entieres(x: float, tmp_path: Path):
+    """La largeur relue du plan s'ecarte de quelques millioniemes de m de celle du JSON (coordonnees arrondies en px) : la case qui finit au bord est
+    acceptee et la planche du bord garde son epaisseur. Le bati est tout le meuble moins l'ouverture de la case, qui recule d'une planche a gauche, a droite
+    et en haut, et d'une demi-planche en bas (une planche interieure)."""
+    p, bas, haut, profondeur = PLANCHE_M, 0.34, 1.07, 0.37
+    ecarts = []
+    for largeur in [round(0.8 + 0.04 * i, 2) for i in range(31)]:
+        bati = bibliotheque_a_une_case(tmp_path, x, largeur, [0, largeur, bas, haut])[0]
+        attendu = profondeur * (largeur * haut - (largeur - 2 * p) * (haut - p - bas - p / 2))
+        if volume(bati.faces) != pytest.approx(attendu, abs=1e-4):  # une demi-planche de bord manquante retire 0,0028 m3, l'arrondi en px quelques millioniemes
+            ecarts.append(largeur)
+    assert ecarts == []
+
+
+@pytest.mark.parametrize("case", [[-0.001, 1.64, 0.34, 1.07], [0, 1.641, 0.34, 1.07], [0, 1.64, 0.34, 1.071]], ids=["gauche", "droite", "haut"])
+def test_une_case_qui_depasse_d_une_bibliotheque_de_1_mm_arrete_le_programme(case: list[float], tmp_path: Path):
+    with pytest.raises(SystemExit, match="la case 0 sort du meuble"):
+        bibliotheque_a_une_case(tmp_path, 1.0, 1.64, case)

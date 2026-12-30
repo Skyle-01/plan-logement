@@ -42,6 +42,7 @@ VETEMENTS = list(COULEURS_VETEMENTS)
 # bibliotheque (equipement de forme "bibliotheque") : dimensions en m
 PLANCHE_M = 0.02  # epaisseur des planches et des montants
 TRAVEE_M = 0.55  # largeur visee d'une travee (entre deux montants)
+TOLERANCE_CASES_M = 1e-5  # ecart admis entre le bord d'une case et celui du meuble : la largeur relue du plan (coordonnees arrondies a 0,0001 px) s'ecarte de celle du JSON de 0,000004 m au plus
 BAS_FERME_M = 0.55  # bibliotheque posee au sol : bas ferme, a hauteur de table de chevet
 NICHE_M = 0.40  # bibliotheque posee au sol : niche vide au-dessus du bas ferme (lampe de chevet)
 TELE_M = (1.00, 0.05)  # tele d'une bibliotheque a cases, ecran 16/9 : largeur sans le champ `largeur_tele_m`, epaisseur (supposees)
@@ -323,16 +324,17 @@ def ouvertures_cases(e: dict, largeur_m: float, base: float, haut: float) -> lis
     p = e.get("planche_m", PLANCHE_M)
 
     def recul(v: float, bord: float) -> float:
-        return p if math.isclose(v, bord, abs_tol=1e-6) else p / 2
+        return p if math.isclose(v, bord, abs_tol=TOLERANCE_CASES_M) else p / 2
 
     for (i, a), (j, b) in combinations(enumerate(e["cases"]), 2):
         if box(a[0], a[2], a[1], a[3]).intersection(box(b[0], b[2], b[1], b[3])).area > 1e-9:
             raise SystemExit(f"bibliotheque {e['id']} : les cases {i} et {j} se chevauchent")
     ouvertures = []
     for i, (g, d, b, h) in enumerate(e["cases"]):
-        if not (-1e-6 <= g < d <= largeur_m + 1e-6 and base - 1e-6 <= b < h <= haut + 1e-6):
+        t = TOLERANCE_CASES_M
+        if not (-t <= g < d <= largeur_m + t and base - t <= b < h <= haut + t):
             raise SystemExit(f"bibliotheque {e['id']} : la case {i} sort du meuble (0 a {largeur_m:.3f} m de large, {base} a {haut} m de haut)")
-        bas = b if math.isclose(b, base, abs_tol=1e-6) else b + p / 2
+        bas = b if math.isclose(b, base, abs_tol=TOLERANCE_CASES_M) else b + p / 2
         ouvertures.append((round(g + recul(g, 0.0), 6), round(d - recul(d, largeur_m), 6), round(bas, 6), round(h - recul(h, haut), 6)))
     return ouvertures
 

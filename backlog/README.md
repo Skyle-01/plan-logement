@@ -34,6 +34,5 @@ Pour un bug : les étapes pour le reproduire, le résultat attendu, le résultat
 
 | Type | Priorité | Sujet |
 | ---- | -------- | ----- |
-| bug | P2 | [Dessiner juste une case qui finit au bord d'une bibliothèque](bug/cases-bibliotheque-refusees.md) |
 | tech | P2 | [Lancer les tests sur GitHub, sous Windows et Linux](tech/tests-automatiques-github.md) |
 | feat | P3 | [Produire des images 3D du logement](feat/images-3d-du-logement.md) |

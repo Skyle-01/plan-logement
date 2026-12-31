@@ -83,7 +83,7 @@ Les JSON sont en mètres. `charger()` convertit une fois en px du dessin, et le 
 - `tests/test_exemple.py` régénère les SVG, les infos, la maquette et la fiche de l'exemple, et les compare à ceux de `exemple/plans/`, avec la première ligne qui diffère. Les PNG ne sont pas comparés.
 - Les autres tests portent sur un module, avec des formes simples ou les données de l'exemple.
 - L'exemple n'utilise pas toutes les clés. Les messages `ATTENTION` et les formes 3D se testent donc dans une pièce d'essai (`piece_d_essai` de `tests/depot.py`) : `tests/test_controles.py` donne pour un message un cas qui le produit et des cas voisins sans message, `tests/test_formes.py` construit chaque forme de `FORMES` et échoue si une nouvelle forme n'a pas d'essai.
-- Les tests des formes vérifient l'encombrement, l'orientation pour certaines formes, que les matériaux existent et que les volumes sont fermés, pas l'allure : après un changement voulu d'une forme, la regarder dans un logiciel 3D.
+- `tests/test_formes.py` vérifie pour chaque forme l'encombrement, que les matériaux existent et que les volumes sont fermés. Le détail de chaque forme (nombre de coussins, de poignées ou de touches, hauteurs tirées des constantes, saisies refusées) se teste sur les mêmes essais dans `tests/test_formes_lits_et_sieges.py`, `tests/test_formes_rangements.py` et `tests/test_formes_cuisine.py`. Ces tests ne jugent pas l'allure : après un changement voulu d'une forme, la regarder dans un logiciel 3D.
 
 ## Décisions écartées
 

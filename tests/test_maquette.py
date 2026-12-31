@@ -3,11 +3,13 @@ La maquette de l'exemple entier est comparee par test_exemple.py.
 
 Lancer : <python du venv> -m pytest
 """
+from pathlib import Path
 
 import pytest
-from shapely.geometry import box
+from shapely.affinity import rotate
+from shapely.geometry import Point, Polygon, box
 
-from depot import PROJET
+from depot import PROJET, objet_d_essai, piece_d_essai
 from plan_logement.donnees.chargement import charger
 from plan_logement.modele.plan import Plan
 from plan_logement.rendu.formes import (
@@ -15,7 +17,11 @@ from plan_logement.rendu.formes import (
     elements_de_rangee,
 )
 from plan_logement.rendu.maquette import (
+    BAS_RADIATEUR_M,
+    COLLECTEUR_M,
+    LARGEUR_ELEMENT_M,
     palette,
+    radiateur,
     repere_segment,
     texte_mtl,
     tranches,
@@ -25,6 +31,7 @@ from plan_logement.rendu.volumes import (
     Objet,
     cylindre_horizontal,
 )
+from test_formes import boite
 
 
 def test_tranches_un_mur_carre_avec_une_ouverture():
@@ -101,3 +108,34 @@ def test_les_planches_et_la_tele_d_une_bibliotheque_a_cases_viennent_de_ses_cham
     assert max(xs) - min(xs) == pytest.approx(tele_m, abs=1e-3)
     hauteurs = sorted({round(z, 4) for face in bati.faces for *_, z in face})
     assert hauteurs[-1] - hauteurs[-2] == pytest.approx(planche_m, abs=1e-4)
+
+
+LARGEUR_RADIATEUR_M, PROFONDEUR_RADIATEUR_M = 0.83, 0.13  # des tailles de test_formes.py : 17 elements d'environ 5 cm de pas
+
+
+def test_un_radiateur_est_une_rangee_d_elements_verticaux_entre_deux_collecteurs(tmp_path: Path):
+    x, y = 1.0, 0.1
+    plan = piece_d_essai(tmp_path, radiateurs=[objet_d_essai("radiateur", x, y, LARGEUR_RADIATEUR_M, PROFONDEUR_RADIATEUR_M)])
+    objet = radiateur(plan.radiateurs[0], plan)
+    haut = plan.hauteur_radiateurs_m
+    assert (objet.nom, objet.materiau) == ("radiateur", "radiateur")
+    for obtenu, attendu in zip(boite(objet.faces), [(x, x + LARGEUR_RADIATEUR_M), (y, y + PROFONDEUR_RADIATEUR_M), (BAS_RADIATEUR_M, haut)], strict=True):
+        assert obtenu == pytest.approx(attendu, abs=5e-4)  # rien ne sort de l'emprise du JSON
+    faces_horizontales = {round(face[0][2], 4) for face in objet.faces if len({round(z, 4) for _, _, z in face}) == 1}
+    assert faces_horizontales == {BAS_RADIATEUR_M, BAS_RADIATEUR_M + COLLECTEUR_M, round(haut - COLLECTEUR_M, 4), haut}  # le dessous et le dessus de chaque collecteur
+    # un element est une face de face sur toute la hauteur : la largeur LARGEUR_ELEMENT_M, a des places differentes
+    elements = {(round(min(x for x, _, _ in face), 4), round(max(x for x, _, _ in face), 4)) for face in objet.faces if {round(z, 4) for _, _, z in face} == {BAS_RADIATEUR_M, haut}}
+    elements -= {(x0, x1) for x0, x1 in elements if x1 == x0}  # sans les cotes, vus de face sans largeur
+    assert len(elements) == 17
+    assert all(x1 - x0 == pytest.approx(LARGEUR_ELEMENT_M, abs=2e-4) for x0, x1 in elements)
+
+
+def test_un_radiateur_oblique_aux_coordonnees_arrondies_au_dixieme_de_mm_est_accepte(tmp_path: Path):
+    droit = objet_d_essai("radiateur", 1.0, 1.0, LARGEUR_RADIATEUR_M, PROFONDEUR_RADIATEUR_M)
+    oblique = rotate(Polygon(droit["polygone"]), 31, origin="center")  # ni droit ni plat
+    points = [[round(x, 4), round(y, 4)] for x, y in oblique.exterior.coords[:-1]]
+    plan = piece_d_essai(tmp_path, radiateurs=[{**droit, "polygone": points}])
+    objet = radiateur(plan.radiateurs[0], plan)
+    assert objet.faces
+    emprise = Polygon(points).buffer(1e-3)
+    assert all(emprise.contains(Point(x, n)) for face in objet.faces for x, n, _ in face)

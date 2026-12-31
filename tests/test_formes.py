@@ -110,6 +110,23 @@ def volume(faces: list[Face]) -> float:
     return total / 6
 
 
+def variante(nom: str, **champs: object) -> Essai:
+    """L'essai `nom` de ESSAIS, avec ces champs en plus ou a la place des siens."""
+    essai = ESSAIS[nom]
+    return essai._replace(champs={**essai.champs, **champs})
+
+
+def hauteurs(objet: Objet) -> set[float]:
+    """Les hauteurs z (m, au dixieme de mm) des sommets de l'objet."""
+    return {round(z, 4) for face in objet.faces for _, _, z in face}
+
+
+def centres(objet: Objet, faces: int = 8) -> list[tuple[float, float, float]]:
+    """Le centre de chaque groupe de `faces` faces de l'objet, dans l'ordre (un pave : 8 faces, 4 de cote et le dessus et le dessous en deux triangles chacun)."""
+    groupes = [objet.faces[i:i + faces] for i in range(0, len(objet.faces), faces)]
+    return [tuple(sum(s[k] for face in groupe for s in face) / sum(len(face) for face in groupe) for k in range(3)) for groupe in groupes]
+
+
 def test_chaque_forme_a_un_essai():
     assert {essai.forme for essai in ESSAIS.values()} == set(FORMES)
 

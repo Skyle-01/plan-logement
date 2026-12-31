@@ -16,7 +16,7 @@ Il signale aussi les erreurs du projet : un meuble qui chevauche un mur, une por
 
 ## Installer
 
-Il faut Python 3.12 ou plus récent. Les PNG et les PDF demandent Windows et le navigateur Edge ; les autres fichiers n'en dépendent pas, mais l'outil n'a été essayé que sous Windows.
+Il faut Python 3.12 ou plus récent. Les PNG et les PDF demandent Windows et le navigateur Edge ; les autres fichiers n'en dépendent pas. Les tests passent sous Windows et sous Linux, et GitHub les relance à chaque changement ; macOS n'a pas été essayé.
 
 Dans le dossier de l'outil, sous Windows (PowerShell) :
 

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from depot import PROJET, ecrire_json
+from depot import PROJET, ecrire_json, piece_d_essai
 from plan_logement import generation
 from plan_logement.donnees import axes, chargement
 from plan_logement.donnees.chargement import charger
@@ -95,6 +95,13 @@ def test_id_en_double_nomme_l_id_et_le_fichier(tmp_path: Path):
     radiateur = {"id": "radiateur_C1", "etiquette": "", "dimensions": "", "polygone": [[5.8, 1.0], [5.965, 1.0], [5.965, 2.0], [5.8, 2.0]]}
     with pytest.raises(SystemExit, match=r"essai\.json : id en double radiateur_C1"):
         charger(ecrire(tmp_path, radiateurs=[radiateur, radiateur]))
+
+
+def test_un_plan_derive_reprend_les_cles_de_la_base_et_remplace_en_entier_celles_qu_il_redefinit(tmp_path: Path):
+    piece_d_essai(tmp_path, poutres=[{"debut": [1, 0], "fin": [1, 3], "retombee_m": 0.3}], hauteurs_menuiseries={"F1": {"linteau_m": 2.0}})
+    derive = charger(ecrire_json(tmp_path / "derive.json", {"base": "essai.json", "hauteurs_menuiseries": {"F2": {"linteau_m": 2.1}}}))
+    assert derive["poutres"] == charger(tmp_path / "essai.json")["poutres"]
+    assert derive["hauteurs_menuiseries"] == {"F2": {"linteau_m": 2.1}}
 
 
 def test_axe_de_la_base_redefini_arrete_le_programme(tmp_path: Path):

@@ -90,7 +90,7 @@ def test_la_grille_ne_nomme_que_les_axes_de_l_immeuble():
     assert "<line" in sans and "<text" not in sans
     avec = grille_layer(Plan({**ACTUEL, "axes_immeuble": {"x": ["gauche"], "y": []}}), ACTUEL["axes"])
     assert ">gauche</text>" in avec
-    with pytest.raises(SystemExit, match="axe de l'immeuble absent"):
+    with pytest.raises(SystemExit, match=r"axe de l'immeuble absent \(x absent\)"):
         grille_layer(Plan({**ACTUEL, "axes_immeuble": {"x": ["absent"], "y": []}}), ACTUEL["axes"])
 
 

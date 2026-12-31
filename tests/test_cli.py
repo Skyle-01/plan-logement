@@ -42,3 +42,11 @@ def test_une_commande_cree_le_dossier_de_sa_sortie(tmp_path: Path, monkeypatch: 
     monkeypatch.chdir(tmp_path)
     main(["plan", "donnees/actuel.json", "plans/actuel.svg"])
     assert (tmp_path / "plans" / "actuel.svg").is_file()
+
+
+def test_les_options_de_la_commande_plan_choisissent_la_vue_et_retirent_le_fichier_d_infos(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    copier_donnees(tmp_path)
+    monkeypatch.chdir(tmp_path)
+    main(["plan", "donnees/futur.json", "plans/vue.svg", "--sans-filigrane", "--vue", "architecte"])
+    assert ">Plan futur : cloisons et cotes<" in (tmp_path / "plans" / "vue.svg").read_text(encoding="utf-8")  # le sous-titre de la vue
+    assert [p.name for p in (tmp_path / "plans").iterdir()] == ["vue.svg"]  # sans l'option, vue-infos.json serait ecrit a cote

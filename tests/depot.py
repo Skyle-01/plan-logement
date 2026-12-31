@@ -75,6 +75,11 @@ def calque_dessine(plan: Plan, dossier: Path, calque: str, vue: list[str] | None
     return ET.parse(svg).getroot().find(f".//*[@id='{calque}']")
 
 
+def elements_texte(fragment: str) -> list[ET.Element]:
+    """Les elements <text>, dans l'ordre, d'un morceau de SVG (un calque, un objet) ; une erreur si son XML n'est pas valide."""
+    return ET.fromstring(f'<svg xmlns:inkscape="inkscape">{fragment}</svg>').findall(".//text")
+
+
 def copier_donnees(dossier: Path) -> Path:
     """Copie de exemple/donnees/ dans `dossier`."""
     return Path(shutil.copytree(EXEMPLE / "donnees", dossier / "donnees"))

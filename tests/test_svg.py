@@ -4,7 +4,7 @@ Lancer : <python du venv> -m pytest
 """
 import xml.etree.ElementTree as ET
 
-from depot import PROJET
+from depot import PROJET, elements_texte
 from plan_logement.donnees.chargement import charger
 from plan_logement.modele.plan import Plan
 from plan_logement.rendu.garage import garage_layer
@@ -21,13 +21,8 @@ from plan_logement.rendu.svg import (
 TEXTE = "Cuisine & <séjour>"
 
 
-def lire(fragment: str) -> ET.Element:
-    """Parse un fragment SVG : leve une erreur si le XML n'est pas valide."""
-    return ET.fromstring(f'<svg xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape">{fragment}</svg>')
-
-
 def textes(fragment: str) -> list[str]:
-    return ["".join(t.itertext()) for t in lire(fragment).iter() if t.tag.endswith("text")]
+    return ["".join(t.itertext()) for t in elements_texte(fragment)]
 
 
 def test_nom_de_piece_avec_esperluette_et_chevrons():

@@ -21,7 +21,7 @@ Depuis la racine du dépôt, `<py>` étant le Python d'un venv où l'outil est i
 
 ## Règles
 
-- Aucune donnée d'un vrai logement dans le dépôt, messages de commit compris : ni adresse, ni nom, ni scan, ni mesure, ni choix d'un occupant. Le seul logement est celui de `exemple/`, fictif ; un test qui demande d'autres données les invente.
+- Aucune donnée d'un vrai logement dans le dépôt, messages de commit compris : ni plan, ni disposition, ni adresse, ni nom, ni scan, ni choix d'un occupant. Une taille courante (profondeur d'un meuble, largeur d'une porte, tolérance) peut être la même que dans un vrai logement. Le seul logement est celui de `exemple/`, fictif ; un test qui demande d'autres données les invente.
 - Une valeur qui change d'un logement à l'autre est une clé du JSON, avec une valeur courante par défaut, jamais une constante du code.
 - Après un changement voulu du dessin, régénérer l'exemple, lire la sortie (aucun `ATTENTION`), regarder les PNG, puis lancer les tests.
 - Un changement qui ne vise pas le dessin laisse `exemple/plans/` identique.

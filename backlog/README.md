@@ -4,7 +4,7 @@ Un fichier Markdown par sujet ouvert, dans `bug/`, `feat/` ou `tech/`. Pas de nu
 
 Sous le titre, deux champs d'une ligne : `Priority: P1|P2|P3` (P1 passe en premier) et `Checked: AAAA-MM-JJ`, le jour de la dernière vérification dans le code. Chaque sujet a une ligne dans l'index, avec la même priorité.
 
-Le dépôt est public : aucun sujet ne cite un vrai logement (adresse, nom, mesure, choix d'un occupant).
+Le dépôt est public : aucun sujet ne cite un vrai logement (voir les règles de `CLAUDE.md`).
 
 ## Modèle
 

@@ -24,7 +24,7 @@ MATIERE_MURS = "béton"  # materiau des murs exterieurs et des murs en beton ecr
 LARGEUR_PASSAGE_M = 0.86  # largeur minimale d'un couloir sans la cle largeur_passage_m : une porte de 0,80 m plus 3 cm de chaque cote
 EPS = 1e-3   # epaisseur (px) des portes fermees : un trait sans surface qui ferme la zone
 TOLERANCE_M = 0.02  # ecart (m) en dessous duquel une porte est dans un mur et deux murs des deux plans sont les memes (les deux plans partagent leurs axes ; deux murs voisins sont toujours bien plus eloignes)
-TOLERANCE_PX = 0.001  # ecart (px) en dessous duquel deux murs qui se touchent ferment quand meme une zone (voir Plan.nets)
+TOLERANCE_PX = 0.001  # ecart (px) en dessous duquel deux murs qui se touchent ferment quand meme une zone (voir Plan.zones), et un tuyau qui touche un mur ne le traverse pas (voir traversees)
 PRISE_EXISTANTE_M = 0.05  # une prise du plan a moins de cette distance (m) d'une prise de la base est la meme prise (une cloison qui change d'epaisseur deplace sa face de quelques mm, et les positions le long d'un mur sont souvent arrondies)
 DIRECTIONS = {"nord": (0, -1), "sud": (0, 1), "est": (1, 0), "ouest": (-1, 0)}  # sens d'ouverture d'un battant (y vers le bas) : nord = haut du plan, sud = bas, est = droite, ouest = gauche
 
@@ -829,14 +829,14 @@ def cotes_profondeur(plan: Plan) -> list[tuple[str, Pt, Pt]]:
 
 def traversees(plan: Plan) -> list[tuple[str, str, Pt]]:
     """Les passages des tuyaux dans les murs, calcules sur le dessin : (id du tuyau, numero du mur, centre en px de la partie du tuyau dans le mur) pour chaque tuyau
-    et chaque mur numerote qui a une epaisseur dont la surface coupe le trace sur une longueur non nulle (un simple contact ne compte pas). Dans l'ordre des tuyaux, puis des murs."""
+    et chaque mur numerote qui a une epaisseur dont la surface, amincie de TOLERANCE_PX de chaque cote, coupe le trace : un tuyau qui touche une face, ou la longe, n'y entre que d'un arrondi et ne compte pas. Dans l'ordre des tuyaux, puis des murs."""
     res = []
     for ident, _, points, _ in plan.tuyaux:
         trace = LineString(points)
         for m in plan.murs_numerotes:
             if m.epaisseur is None:
                 continue
-            dedans = trace.intersection(m.surface())
+            dedans = trace.intersection(m.surface().buffer(-TOLERANCE_PX))
             if dedans.length > 0:
                 res.append((ident, m.numero, (dedans.centroid.x, dedans.centroid.y)))
     return res

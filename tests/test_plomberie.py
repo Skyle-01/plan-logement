@@ -102,10 +102,16 @@ def test_un_tuyau_qui_traverse_une_cloison_donne_le_mur_et_le_centre_de_la_trave
     assert en_metres(*centre) == pytest.approx((2.0, 1.0), abs=1e-3)
 
 
-def test_un_tuyau_qui_s_arrete_sur_la_face_d_un_mur_ne_le_traverse_pas(tmp_path: Path):
-    # cloison de 10 cm d'axe x = 2,5 m : sa face ouest est a 2,45 m
-    plan = piece_d_essai(tmp_path, epaisseur_cloisons_m=0.1, cloisons=[[2.5, 0, 2.5, 3, "C1"]],
-                         tuyaux=[tuyau("essai", "froide", [1, 1], [2.45, 1], diametre_m=0.016)])
+@pytest.mark.parametrize("epaisseur_m, trace", [
+    (0.07, [[1, 1], [1.965, 1]]),
+    (0.1, [[1, 1], [1.95, 1]]),
+    (0.07, [[3, 1], [2.035, 1]]),
+    (0.1, [[3, 1], [2.05, 1]]),
+    (0.07, [[1.965, 1], [1.965, 2]]),
+    (0.1, [[2.05, 1], [2.05, 2]]),
+], ids=["face ouest de 7 cm", "face ouest de 10 cm", "face est de 7 cm", "face est de 10 cm", "le long de la face ouest", "le long de la face est"])
+def test_un_tuyau_qui_touche_la_face_d_un_mur_ne_le_traverse_pas(epaisseur_m: float, trace: list, tmp_path: Path):
+    plan = piece_d_essai(tmp_path, epaisseur_cloisons_m=epaisseur_m, cloisons=[[2, 0, 2, 3, "C1"]], tuyaux=[tuyau("essai", "froide", *trace, diametre_m=0.016)])
     assert traversees(plan) == []
 
 

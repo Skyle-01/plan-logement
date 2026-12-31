@@ -101,6 +101,12 @@ def boite(faces: list[Face]) -> list[tuple[float, float]]:
     return [(min(valeurs), max(valeurs)) for valeurs in zip(*(sommet for face in faces for sommet in face), strict=True)]
 
 
+def verifier_boite(faces: list[Face], *attendue: tuple[float, float]) -> None:
+    """Les faces vont du plus petit au plus grand x, n puis z attendus (m), au demi-millimetre pres."""
+    for obtenu, attendu in zip(boite(faces), attendue, strict=True):
+        assert obtenu == pytest.approx(attendu, abs=5e-4)
+
+
 def volume(faces: list[Face]) -> float:
     """Le volume (m3) entoure par les faces, positif si elles sont tournees vers l'exterieur : la somme des tetraedres tires de l'origine, chaque face decoupee en triangles."""
     total = 0.0
@@ -136,9 +142,7 @@ def test_une_forme_remplit_son_emprise_et_sa_hauteur(essai: Essai, tmp_path: Pat
     faces = [face for objet in construire(essai, tmp_path) if not objet.nom.endswith("_ouvertes") for face in objet.faces]
     ouest, est, sud, nord = essai.debords
     largeur, profondeur = essai.taille
-    attendue = [(X - ouest, X + largeur + est), (Y - sud, Y + profondeur + nord), essai.hauteurs]
-    for obtenu, attendu in zip(boite(faces), attendue, strict=True):
-        assert obtenu == pytest.approx(attendu, abs=5e-4)
+    verifier_boite(faces, (X - ouest, X + largeur + est), (Y - sud, Y + profondeur + nord), essai.hauteurs)
 
 
 @pytest.mark.parametrize("essai", ESSAIS.values(), ids=ESSAIS)

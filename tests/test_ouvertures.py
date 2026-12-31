@@ -2,9 +2,11 @@
 
 Lancer : <python du venv> -m pytest
 """
+from pathlib import Path
+
 import pytest
 
-from depot import PROJET
+from depot import PROJET, piece_d_essai
 from plan_logement.donnees.chargement import charger
 from plan_logement.modele.controles import controles
 from plan_logement.modele.plan import Plan, bout_battant, fenetres
@@ -50,6 +52,17 @@ def test_une_porte_interieure_dont_le_numero_n_est_pas_un_d_arrete_le_programme(
     """La maquette 3D reconnait une fenetre a la lettre F : une porte numerotee F9 y serait une vitre."""
     with pytest.raises(SystemExit, match=rf"{cle} : .*'F9'"):
         Plan({**ACTUEL, cle: [{"id": "essai", "numero": "F9"}]})
+
+
+@pytest.mark.parametrize("ouvrants, message", [
+    ({"F9": {"gonds": "debut"}}, "ouvrants_fenetres : .*F9"),
+    ({"F1": {"gonds": "milieu"}}, "ouvrants_fenetres : gonds 'milieu' de F1"),
+    ({"F1": {"gonds": "debut", "largeur_m": 1.3}}, r"ouvrants_fenetres : le vantail de F1 \(1.3 m\) est plus large que la fenetre \(1.20 m\)"),
+])
+def test_un_vantail_de_fenetre_mal_ecrit_arrete_le_programme(ouvrants: dict, message: str, tmp_path: Path):
+    plan = piece_d_essai(tmp_path, fenetres=[{"numero": "F1", "debut": [1.0, 3.0], "fin": [2.2, 3.0]}], ouvrants_fenetres=ouvrants)
+    with pytest.raises(SystemExit, match=message):
+        plan.vantaux_fenetres()
 
 
 def test_le_cote_des_fenetres_de_l_exemple_mur_oblique_compris():

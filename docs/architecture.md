@@ -84,6 +84,7 @@ Les JSON sont en mètres. `charger()` convertit une fois en px du dessin, et le 
 - Les autres tests portent sur un module, avec des formes simples ou les données de l'exemple.
 - L'exemple n'utilise pas toutes les clés. Les messages `ATTENTION` et les formes 3D se testent donc dans une pièce d'essai (`piece_d_essai` de `tests/depot.py`) : `tests/test_controles.py` donne pour un message un cas qui le produit et des cas voisins sans message, `tests/test_formes.py` construit chaque forme de `FORMES` et échoue si une nouvelle forme n'a pas d'essai.
 - `tests/test_formes.py` vérifie pour chaque forme l'encombrement, que les matériaux existent et que les volumes sont fermés. Le détail de chaque forme (nombre de coussins, de poignées ou de touches, hauteurs tirées des constantes, saisies refusées) se teste sur les mêmes essais dans `tests/test_formes_lits_et_sieges.py`, `tests/test_formes_rangements.py` et `tests/test_formes_cuisine.py`. Ces tests ne jugent pas l'allure : après un changement voulu d'une forme, la regarder dans un logiciel 3D.
+- Le reste de la maquette se teste dans la même pièce d'essai, montée en entier par `maquette_d_essai` (`tests/depot.py`) : `tests/test_maquette_ouvertures.py` (fenêtres, portes, bandes vitrées, plinthes, seuils, coffres de volets), `tests/test_maquette_appareils.py` (plafond, luminaires, conduits, bouches, plaques électriques) et `tests/test_maquette_revetements.py` (revêtements muraux, murs coupés, poutres, fichiers OBJ et MTL).
 
 ## Décisions écartées
 

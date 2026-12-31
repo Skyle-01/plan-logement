@@ -145,7 +145,7 @@ Ces clés dessinent un existant ou une proposition. Elles ne disent rien d'une n
 | `evacuations` | `[id, x, y, diametre_m]` | évacuations d'eau existantes |
 | `arrivees_eau` | `[id, type, x, y, sortie]` | arrivées d'eau existantes. `type` : `froide` ou `chaude` ; `sortie` : `mur` ou `sol`. Dans le calque `plomberie` |
 | `tuyaux` | `[{"id", "type", "points", "diametre_m"?}]` | tracé proposé d'un tuyau, une ligne brisée. `type` : `froide` ou `chaude`, avec `diametre_m`, à faire partir d'une arrivée du même type (le programme ne le vérifie pas) ; ou `evacuation`, sans `diametre_m`, qui finit à 1 cm près sur une évacuation et prend son diamètre. Les murs traversés sont trouvés par le programme et affichés |
-| `luminaires_fixes` | `[id, x, y]` | points lumineux qui ne bougent pas, marqués F |
+| `luminaires_fixes` | `[id, x, y]` | points lumineux qui ne bougent pas, marqués F. Dans la maquette, un plafonnier pour chacun, sauf hors du contour |
 | `electricite` | `[genre, id, x, y, nombre?]` | symboles électriques. `genre` : `prise`, `interrupteur`, `volet` (bouton de volet), `tableau`, `applique` ou `spot`. `nombre` : plusieurs au même endroit. Un point est sur la face d'un mur, sauf un spot ou un symbole placé dans un plan de travail |
 | `commandes` | `{id d'interrupteur: [id de lampe, ...]}` | un trait en pointillé de l'interrupteur à chaque lampe qu'il commande |
 
@@ -203,7 +203,7 @@ Les dimensions des formes sont supposées.
 | `hauteurs_electricite` | `{id: hauteur_m}` | hauteur d'une prise (0,30 m sans elle), d'un interrupteur ou d'un bouton de volet (1,10 m). Des valeurs supposées, pas une norme |
 | `tableau_electrique` | `{largeur_m?, hauteur_m?, saillie_m?, bas_m?}` | dimensions du coffret du `tableau` et hauteur de son dessous ; 0,30 x 0,60 x 0,10 m à 1,10 m du sol sans elle |
 | `appliques_verticales` | `{id: hauteur_m}` | appliques posées debout, et hauteur de leur centre. Les autres sont couchées, à 1,85 m |
-| `spots_maquette` | liste d'`id` | spots de `electricite` à montrer dans la maquette |
+| `spots_maquette` | liste d'`id` | spots de `electricite` à montrer dans la maquette. Un spot sous un caisson qui monte au plafond est collé sous ce caisson |
 | `bouches_sous_plafond_m` | `{id: écart_m}` | distance du haut de chaque bouche au plafond. Doit nommer toutes les bouches de `bouches` |
 | `conduits_maquette` | `[{"id", "debut", "fin", "z_m", "diametre_m", "ventilateur": {"debut_m", "longueur_m", "diametre_m"}}]` | conduits d'extraction horizontaux, avec un ventilateur en ligne |
 

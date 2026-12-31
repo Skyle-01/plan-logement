@@ -70,10 +70,10 @@ from test_formes import (
     Essai,
     X,
     Y,
-    boite,
     construire,
     hauteurs,
     variante,
+    verifier_boite,
 )
 
 Y_NORD_M = 2.9  # le nord de l'interieur de la piece d'essai (voir piece_d_essai)
@@ -95,12 +95,6 @@ def tourner_polygone(objet: dict, angle_deg: float) -> dict:
     """L'objet, son polygone tourne de `angle_deg` autour de son centre et ses coordonnees arrondies au dixieme de mm."""
     tourne = rotate(Polygon(objet["polygone"]), angle_deg, origin="center")
     return {**objet, "polygone": [[round(x, 4), round(y, 4)] for x, y in tourne.exterior.coords[:-1]]}
-
-
-def verifier_boite(faces: list[Face], attendue: list[tuple[float, float]]) -> None:
-    """La boite des faces (voir boite) est la boite attendue : x, n et z, chacun de son plus petit a son plus grand."""
-    for obtenu, attendu in zip(boite(faces), attendue, strict=True):
-        assert obtenu == pytest.approx(attendu, abs=5e-4)
 
 
 def vue_de_dessus(objet: Objet) -> BaseGeometry:
@@ -186,8 +180,8 @@ def test_le_sommier_le_matelas_et_la_tete_d_un_lit_ont_leurs_hauteurs(tmp_path: 
     assert hauteurs(sommier) == {0.0, dessous}
     assert hauteurs(matelas) == {dessous, couchage}
     assert hauteurs(tete) == {0.0, haut}
-    verifier_boite(tete.faces, [(X, X + largeur), (Y, Y + TETE_DE_LIT_M), (0.0, haut)])  # sur toute la largeur, contre le mur
-    verifier_boite(matelas.faces, [(X, X + largeur), (Y + TETE_DE_LIT_M, Y + profondeur), (dessous, couchage)])
+    verifier_boite(tete.faces, (X, X + largeur), (Y, Y + TETE_DE_LIT_M), (0.0, haut))  # sur toute la largeur, contre le mur
+    verifier_boite(matelas.faces, (X, X + largeur), (Y + TETE_DE_LIT_M, Y + profondeur), (dessous, couchage))
 
 
 def test_un_lit_haut_a_son_cadre_sous_le_matelas_entre_quatre_poteaux_du_sol_au_plafond(tmp_path: Path):
@@ -202,8 +196,8 @@ def test_un_lit_haut_a_son_cadre_sous_le_matelas_entre_quatre_poteaux_du_sol_au_
     assert hauteurs(tete) == {bas, haut}
     assert hauteurs(poteaux) == {0.0, PLAFOND_M}
     entre_les_poteaux = (X + 0.08, X + largeur - 0.08)
-    verifier_boite(cadre.faces, [entre_les_poteaux, (Y + TETE_DE_LIT_M, Y + profondeur), (bas, dessous)])
-    verifier_boite(matelas.faces, [entre_les_poteaux, (Y + TETE_DE_LIT_M, Y + profondeur), (dessous, couchage)])
+    verifier_boite(cadre.faces, entre_les_poteaux, (Y + TETE_DE_LIT_M, Y + profondeur), (bas, dessous))
+    verifier_boite(matelas.faces, entre_les_poteaux, (Y + TETE_DE_LIT_M, Y + profondeur), (dessous, couchage))
     coins = sorted(tuple(round(v, 3) for v in morceau.bounds) for morceau in get_parts(dessus_a(poteaux, PLAFOND_M)))
     attendus = sorted((round(x, 3), round(n, 3), round(x + dx, 3), round(n + 0.07, 3)) for x, dx in ((X, 0.08), (X + largeur - 0.08, 0.08)) for n in (Y, Y + profondeur - 0.07))
     assert coins == attendus  # 4 poteaux separes, un a chaque coin
@@ -230,10 +224,10 @@ def test_la_couette_et_les_oreillers_se_posent_depuis_la_tete_de_lit_vers_le_pie
         objets, sens, face_tete, pied = construire_au_nord(essai, tmp_path), -1, Y_NORD_M - TETE_DE_LIT_M, Y_NORD_M - profondeur
     couette, oreiller = objets[3], objets[4]
     n_couette = sorted((face_tete + sens * COUETTE_RETRAIT_M, pied + sens * DEBORD_M))
-    verifier_boite(couette.faces, [(X + entre_poteaux - DEBORD_M, X + largeur - entre_poteaux + DEBORD_M), (n_couette[0], n_couette[1]), (couchage - TOMBE_M, couchage + EPAISSEUR_COUETTE_M)])
+    verifier_boite(couette.faces, (X + entre_poteaux - DEBORD_M, X + largeur - entre_poteaux + DEBORD_M), (n_couette[0], n_couette[1]), (couchage - TOMBE_M, couchage + EPAISSEUR_COUETTE_M))
     centres = [largeur / 4, 3 * largeur / 4] if oreillers == 2 else [largeur / 2]
     n_oreillers = sorted((face_tete + sens * OREILLER_RETRAIT_M, face_tete + sens * (OREILLER_RETRAIT_M + OREILLER_PROFONDEUR_M)))
-    verifier_boite(oreiller.faces, [(X + centres[0] - OREILLER_LONGUEUR_M / 2, X + centres[-1] + OREILLER_LONGUEUR_M / 2), (n_oreillers[0], n_oreillers[1]), (couchage, couchage + OREILLER_HAUTEUR_M)])
+    verifier_boite(oreiller.faces, (X + centres[0] - OREILLER_LONGUEUR_M / 2, X + centres[-1] + OREILLER_LONGUEUR_M / 2), (n_oreillers[0], n_oreillers[1]), (couchage, couchage + OREILLER_HAUTEUR_M))
     assert len(get_parts(dessus_a(oreiller, couchage + OREILLER_HAUTEUR_M))) == oreillers
 
 
@@ -289,7 +283,7 @@ def test_une_baignoire_a_une_cuve_creusee_et_sa_robinetterie_au_milieu_du_cote_c
     milieu = X + largeur / 2
     bas_du_bec = haut + HAUTEUR_ROBINET_M - CORPS_ROBINET_M[2] / 2
     # de la pomme de douche (la partie la plus large) au bras (la plus saillante) et de sous le bec au haut de la colonne
-    verifier_boite(robinetterie.faces, [(milieu - POMME_M / 2, milieu + POMME_M / 2), (Y, Y + BRAS_M), (bas_du_bec, COLONNE_HAUT_M)])
+    verifier_boite(robinetterie.faces, (milieu - POMME_M / 2, milieu + POMME_M / 2), (Y, Y + BRAS_M), (bas_du_bec, COLONNE_HAUT_M))
 
 
 def test_une_vasque_a_une_cuve_creusee_et_son_robinet_au_dessus_du_bord_au_milieu_du_cote_contre_le_mur(tmp_path: Path):
@@ -300,8 +294,8 @@ def test_une_vasque_a_une_cuve_creusee_et_son_robinet_au_dessus_du_bord_au_milie
     assert hauteurs(cuve) == {base, round(haut - CUVE_VASQUE_M[2], 4), round(haut, 4)}
     milieu = X + largeur / 2
     centre_du_corps = haut + HAUTEUR_ROBINET_M
-    verifier_boite(robinetterie.faces, [(milieu - CORPS_ROBINET_M[1] / 2, milieu + CORPS_ROBINET_M[1] / 2), (Y, Y + BEC_M[0]),
-                                        (centre_du_corps - CORPS_ROBINET_M[2] / 2, centre_du_corps + CORPS_ROBINET_M[2] / 2)])
+    verifier_boite(robinetterie.faces, (milieu - CORPS_ROBINET_M[1] / 2, milieu + CORPS_ROBINET_M[1] / 2), (Y, Y + BEC_M[0]),
+                                       (centre_du_corps - CORPS_ROBINET_M[2] / 2, centre_du_corps + CORPS_ROBINET_M[2] / 2))
 
 
 @pytest.mark.parametrize("cle, champs, message", [
@@ -421,7 +415,7 @@ def test_un_banc_a_un_coussin_sur_son_coffre_et_une_poignee_au_milieu_de_chaque_
     assise = round(haut - COUSSIN_BANC_M, 4)
     coffre, poignees, coussin = construire(essai, tmp_path)
     assert max(hauteurs(coffre)) == assise
-    verifier_boite(coussin.faces, [(X, X + largeur), (Y, Y + profondeur), (assise, haut)])
+    verifier_boite(coussin.faces, (X, X + largeur), (Y, Y + profondeur), (assise, haut))
     centres = sorted(morceau.centroid.x for morceau in get_parts(vue_de_dessus(poignees)))
     assert centres == pytest.approx([X + largeur / 4, X + 3 * largeur / 4], abs=5e-4)  # 2 abattants
 
@@ -431,11 +425,11 @@ def test_un_porte_manteau_a_une_planche_et_un_crochet_tous_les_pas_au_milieu_de_
     largeur, _ = essai.taille
     base, haut = essai.champs["base_m"], essai.champs["base_m"] + essai.champs["hauteur_m"]
     planche, crochets = construire(essai, tmp_path)
-    verifier_boite(planche.faces, [(X, X + largeur), (Y, Y + PLANCHE_M), (base, haut)])  # rien dessous : le mur se voit jusqu'au sol
+    verifier_boite(planche.faces, (X, X + largeur), (Y, Y + PLANCHE_M), (base, haut))  # rien dessous : le mur se voit jusqu'au sol
     milieu = (base + haut) / 2
     # 6 crochets pour 1 m, repartis chacun au milieu de sa part de la largeur
-    verifier_boite(crochets.faces, [(X + largeur / 12 - CROCHET_M[0] / 2, X + largeur - largeur / 12 + CROCHET_M[0] / 2), (Y + PLANCHE_M, Y + PLANCHE_M + CROCHET_M[1]),
-                                    (milieu - CROCHET_M[0] / 2, milieu + CROCHET_M[0] / 2)])
+    verifier_boite(crochets.faces, (X + largeur / 12 - CROCHET_M[0] / 2, X + largeur - largeur / 12 + CROCHET_M[0] / 2), (Y + PLANCHE_M, Y + PLANCHE_M + CROCHET_M[1]),
+                                   (milieu - CROCHET_M[0] / 2, milieu + CROCHET_M[0] / 2))
     assert len(get_parts(vue_de_dessus(crochets))) == 6
 
 
@@ -444,8 +438,8 @@ def test_un_miroir_plat_a_sa_glace_en_retrait_dans_son_cadre(tmp_path: Path):
     largeur, profondeur = essai.taille
     base, haut = essai.champs["base_m"], essai.champs["base_m"] + essai.champs["hauteur_m"]
     glace, cadre = construire(essai, tmp_path)
-    verifier_boite(cadre.faces, [(X, X + largeur), (Y, Y + profondeur), (base, haut)])
-    verifier_boite(glace.faces, [(X + CADRE_MIROIR_M, X + largeur - CADRE_MIROIR_M), (Y, Y + profondeur - RETRAIT_MIROIR_M), (base + CADRE_MIROIR_M, haut - CADRE_MIROIR_M)])
+    verifier_boite(cadre.faces, (X, X + largeur), (Y, Y + profondeur), (base, haut))
+    verifier_boite(glace.faces, (X + CADRE_MIROIR_M, X + largeur - CADRE_MIROIR_M), (Y, Y + profondeur - RETRAIT_MIROIR_M), (base + CADRE_MIROIR_M, haut - CADRE_MIROIR_M))
 
 
 def test_un_miroir_en_arche_a_un_haut_en_demi_cercle_et_une_glace_dans_son_cadre(tmp_path: Path):
@@ -453,8 +447,8 @@ def test_un_miroir_en_arche_a_un_haut_en_demi_cercle_et_une_glace_dans_son_cadre
     largeur, profondeur = essai.taille
     base, haut = essai.champs["base_m"], essai.champs["base_m"] + essai.champs["hauteur_m"]
     glace, cadre = construire(essai, tmp_path)
-    verifier_boite(cadre.faces, [(X, X + largeur), (Y, Y + profondeur), (base, haut)])
-    verifier_boite(glace.faces, [(X + CADRE_MIROIR_M, X + largeur - CADRE_MIROIR_M), (Y, Y + profondeur - RETRAIT_MIROIR_M), (base + CADRE_MIROIR_M, haut - CADRE_MIROIR_M)])
+    verifier_boite(cadre.faces, (X, X + largeur), (Y, Y + profondeur), (base, haut))
+    verifier_boite(glace.faces, (X + CADRE_MIROIR_M, X + largeur - CADRE_MIROIR_M), (Y, Y + profondeur - RETRAIT_MIROIR_M), (base + CADRE_MIROIR_M, haut - CADRE_MIROIR_M))
     rayon = largeur / 2
     centre = Point(X + rayon, haut - rayon)  # vu de face, le centre du demi-cercle
     arc = [Point(x, z) for face in cadre.faces for x, _, z in face if z > haut - rayon + 1e-6]

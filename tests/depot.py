@@ -13,6 +13,12 @@ from plan_logement import generation
 from plan_logement.donnees.chargement import charger
 from plan_logement.modele.plan import Plan
 from plan_logement.projet import projet_du_dossier
+from plan_logement.rendu.maquette import (
+    hauteurs_menuiseries,
+    objets_maquette,
+    reglages_maquette,
+)
+from plan_logement.rendu.volumes import Objet
 
 RACINE = Path(__file__).resolve().parents[1]
 EXEMPLE = RACINE / "exemple"
@@ -39,6 +45,19 @@ def piece_d_essai(dossier: Path, **cles: object) -> Plan:
     E1 est le mur du nord, E2 celui de l'est, E3 celui du sud et E4 celui de l'ouest."""
     donnees = {"epaisseur_murs_m": 0.2, "epaisseur_cloisons_m": 0.07, "contour": [[0, 3], [4, 3], [4, 0], [0, 0]], "cloisons": [], "pieces": {}, **cles}
     return Plan(charger(ecrire_json(dossier / "essai.json", donnees)))
+
+
+def maquette_d_essai(dossier: Path, **cles: object) -> dict[str, Objet]:
+    """Les objets 3D, par nom, de la piece de piece_d_essai (cle `piece`) avec les cles donnees en plus ou a la place des siennes, sous un plafond a 2,5 m.
+    Une cloison qui la coupe demande donc aussi la cle `pieces`. Les images des revetements sont lues dans `dossier`/textures."""
+    pieces = {"piece": {"nom": "Piece", "genre": "piece", "point": [2, 1.5]}}
+    plan = piece_d_essai(dossier, **{"hauteur_plafond_m": 2.5, "pieces": pieces, **cles})
+    donnees = charger(dossier / "essai.json")
+    hauteurs = hauteurs_menuiseries(plan, [], donnees.get("hauteurs_menuiseries", {}))
+    objets = objets_maquette(plan, hauteurs, reglages_maquette(donnees), dossier / "textures")
+    par_nom = {objet.nom: objet for objet in objets}
+    assert len(par_nom) == len(objets), "deux objets de meme nom"
+    return par_nom
 
 
 def objet_d_essai(ident: str, x: float, y: float, largeur: float, profondeur: float, **champs: object) -> dict:

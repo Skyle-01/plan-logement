@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from depot import PROJET, ecrire_json, piece_d_essai
+from depot import PROJET, ecrire_json, objet_d_essai, piece_d_essai
 from plan_logement import generation
 from plan_logement.donnees import axes, chargement
 from plan_logement.donnees.chargement import charger
@@ -95,6 +95,30 @@ def test_id_en_double_nomme_l_id_et_le_fichier(tmp_path: Path):
     radiateur = {"id": "radiateur_C1", "etiquette": "", "dimensions": "", "polygone": [[5.8, 1.0], [5.965, 1.0], [5.965, 2.0], [5.8, 2.0]]}
     with pytest.raises(SystemExit, match=r"essai\.json : id en double radiateur_C1"):
         charger(ecrire(tmp_path, radiateurs=[radiateur, radiateur]))
+
+
+PRISE = ["prise", "a", 1, 0.1]
+LUMINAIRE = ["a", 2, 1.5]
+ARRIVEE = ["a", "froide", 1, 1, "mur"]
+EVACUATION = ["a", 1, 1, 0.1]
+BOUCHE = ["a", 0.1, 1]
+
+
+@pytest.mark.parametrize("cles", [
+    {"electricite": [PRISE, ["interrupteur", "a", 2, 0.1]]},
+    {"luminaires_fixes": [LUMINAIRE, LUMINAIRE]},
+    {"arrivees_eau": [ARRIVEE, ARRIVEE]},
+    {"evacuations": [EVACUATION, EVACUATION]},
+    {"bouches": [BOUCHE, BOUCHE]},
+    {"electricite": [PRISE], "luminaires_fixes": [LUMINAIRE]},  # la cle commandes nomme les lampes des deux listes
+], ids=lambda cles: " et ".join(cles))
+def test_un_id_en_double_dans_une_liste_nomme_l_id_et_le_fichier(cles: dict, tmp_path: Path):
+    with pytest.raises(SystemExit, match=r"essai\.json : id en double a$"):
+        piece_d_essai(tmp_path, **cles)
+
+
+def test_le_meme_id_est_permis_dans_des_listes_sans_lien(tmp_path: Path):
+    piece_d_essai(tmp_path, electricite=[PRISE], arrivees_eau=[ARRIVEE], evacuations=[EVACUATION], bouches=[BOUCHE], mobilier=[objet_d_essai("a", 1, 1, 0.5, 0.5)])
 
 
 def test_un_plan_derive_reprend_les_cles_de_la_base_et_remplace_en_entier_celles_qu_il_redefinit(tmp_path: Path):

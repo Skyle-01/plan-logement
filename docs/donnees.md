@@ -68,7 +68,7 @@ Tout le contenu de `plans/` se régénère. Une retouche faite à la main dans I
 
 Quatre clés sont obligatoires : `epaisseur_cloisons_m`, `contour`, `cloisons` et `pieces`. Elles peuvent venir de la base. Toutes les autres sont facultatives.
 
-Un JSON mal formé (une virgule en trop, par exemple), une `base` introuvable, une clé de premier niveau inconnue, une clé obligatoire absente, deux objets de même `id` ou un mur mal écrit arrêtent le programme avec un message. À l'intérieur d'un objet, le contrôle est moins complet : un champ facultatif mal orthographié est ignoré sans message, et un champ obligatoire absent affiche une erreur Python.
+Un JSON mal formé (une virgule en trop, par exemple), une `base` introuvable, une clé de premier niveau inconnue, une clé obligatoire absente, un `id` en double ou un mur mal écrit arrêtent le programme avec un message. À l'intérieur d'un objet, le contrôle est moins complet : un champ facultatif mal orthographié est ignoré sans message, et un champ obligatoire absent affiche une erreur Python.
 
 Dans les tableaux, un `?` marque un champ facultatif.
 
@@ -136,6 +136,8 @@ Champs d'un objet :
 ### Eau, air et électricité
 
 Ces clés dessinent un existant ou une proposition. Elles ne disent rien d'une norme.
+
+Un `id` en double dans une de ces listes arrête le programme. `electricite` et `luminaires_fixes` comptent comme une seule liste, car `commandes` nomme les lampes des deux. Le même `id` est permis dans deux autres listes, par exemple une prise et une arrivée d'eau.
 
 | Clé | Forme | Sens |
 |---|---|---|

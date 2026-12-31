@@ -17,15 +17,23 @@ CLES_CONNUES = {
 CLES_OBLIGATOIRES = ("epaisseur_cloisons_m", "contour", "cloisons", "pieces")
 # listes d'objets qui ont un "id" : un id en double remplacerait un objet par l'autre dans les controles
 CLES_AVEC_ID = ("equipements", "plans_de_travail", "mobilier", "radiateurs", "portes_fixes", "portes", "portes_coulissantes", "tuyaux", "conduits_maquette")
+# listes dont une entree est elle-meme une liste : (cle, place de l'id dans l'entree). Un id est unique dans son groupe ; electricite et luminaires_fixes n'en font qu'un, car la cle commandes nomme les lampes des deux
+GROUPES_DE_LISTES_AVEC_ID = (
+    (("electricite", 1), ("luminaires_fixes", 0)),
+    (("arrivees_eau", 0),),
+    (("evacuations", 0),),
+    (("bouches", 0),),
+)
 
 
 def verifier(donnees: dict, nom: str) -> None:
-    """Arrete le programme, en nommant le fichier, si une cle obligatoire manque ou si deux objets ont le meme id."""
+    """Arrete le programme, en nommant le fichier, si une cle obligatoire manque ou si un id est en double (CLES_AVEC_ID, GROUPES_DE_LISTES_AVEC_ID)."""
     manquantes = [cle for cle in CLES_OBLIGATOIRES if cle not in donnees]
     if manquantes:
         raise SystemExit(f"{nom} : cle obligatoire absente {', '.join(manquantes)} (cles du format : docs/donnees.md)")
-    ids = [objet["id"] for cle in CLES_AVEC_ID for objet in donnees.get(cle, [])]
-    doubles = sorted({i for i in ids if ids.count(i) > 1})
+    groupes = [[objet["id"] for cle in CLES_AVEC_ID for objet in donnees.get(cle, [])]]
+    groupes += [[entree[place] for cle, place in groupe for entree in donnees.get(cle, [])] for groupe in GROUPES_DE_LISTES_AVEC_ID]
+    doubles = sorted({i for ids in groupes for i in ids if ids.count(i) > 1})
     if doubles:
         raise SystemExit(f"{nom} : id en double {', '.join(doubles)}")
 

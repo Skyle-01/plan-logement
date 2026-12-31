@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from depot import objet_d_essai, piece_d_essai
+from depot import calque_dessine, objet_d_essai, piece_d_essai
 from plan_logement.donnees.axes import px_x, px_y
 from plan_logement.modele.controles import controles
 from plan_logement.modele.plan import (
@@ -17,12 +17,7 @@ from plan_logement.modele.plan import (
     cotes_profondeur,
     passages,
 )
-from plan_logement.rendu.plan_svg import (
-    COULEURS_COTES,
-    cote_calculee_el,
-    ecrire_svg,
-    faux_murs_els,
-)
+from plan_logement.rendu.plan_svg import COULEURS_COTES, cote_calculee_el, faux_murs_els
 from plan_logement.rendu.svg import (
     EQUIP_COL,
     FAUX_MUR_COL,
@@ -35,7 +30,7 @@ from plan_logement.rendu.volumes import en_metres
 TRAIT = [0.0, 1.5, 4.0, 1.5, "tirets"]  # un faux mur en travers de la piece, dont les bouts entrent dans les murs de l'ouest et de l'est
 MEUBLE = objet_d_essai("meuble", 0.8, 1.3, 0.4, 0.4)  # a cheval sur le trait, pres du mur de l'ouest
 TOUT_COUVERT = objet_d_essai("meuble", 0.0, 1.3, 4.0, 0.4)
-L = [[0.5, 0.5], [2.5, 0.5], [2.5, 1.1], [0.9, 1.1], [0.9, 2.5], [0.5, 2.5]]  # plan de travail : un bras de 60 cm vers l'est, un de 40 cm vers le nord
+EN_L = [[0.5, 0.5], [2.5, 0.5], [2.5, 1.1], [0.9, 1.1], [0.9, 2.5], [0.5, 2.5]]  # plan de travail : un bras de 60 cm vers l'est, un de 40 cm vers le nord
 
 
 @pytest.mark.parametrize("cles, debut, fin, nature, couleur", [
@@ -89,20 +84,14 @@ def test_une_cote_calculee_porte_son_id_sa_longueur_sa_couleur_et_deux_fleches(t
     assert cote.count("<polygon") == 2
 
 
-def calque_des_passages(plan: Plan, dossier: Path) -> ET.Element | None:
-    """Le calque cotes-passages du SVG ecrit pour le plan, ou None."""
-    ecrire_svg(plan, {}, dossier / "essai.svg", False, None, [], 0.0, 0.0, [], [], dossier)
-    return ET.parse(dossier / "essai.svg").getroot().find(".//*[@id='cotes-passages']")
-
-
 def test_le_svg_a_la_cote_de_chaque_faux_mur_en_tirets_dans_leur_calque(tmp_path: Path):
     plan = piece_d_essai(tmp_path, faux_murs=[TRAIT, [0.0, 2.5, 4.0, 2.5, "plein"], [0.0, 0.8, 4.0, 0.8, "tirets"]])
-    calque = calque_des_passages(plan, tmp_path)
-    assert [e.get("id") for e in calque] == ["cote_passage1", "cote_passage3"]
+    assert [e.get("id") for e in calque_dessine(plan, tmp_path, "cotes-passages")] == ["cote_passage1", "cote_passage3"]
 
 
 def test_le_svg_d_un_plan_sans_tirets_n_a_pas_de_calque_de_passages(tmp_path: Path):
-    assert calque_des_passages(piece_d_essai(tmp_path, faux_murs=[[0.0, 1.5, 4.0, 1.5, "plein"]]), tmp_path) is None
+    plan = piece_d_essai(tmp_path, faux_murs=[[0.0, 1.5, 4.0, 1.5, "plein"]])
+    assert calque_dessine(plan, tmp_path, "cotes-passages") is None
 
 
 def test_la_cote_d_un_couloir_marque_est_sa_partie_libre(tmp_path: Path):
@@ -122,7 +111,7 @@ def test_un_couloir_dont_le_milieu_n_est_pas_libre_n_a_pas_de_cote(tmp_path: Pat
 
 
 def plan_de_travail(dossier: Path, **champs: object) -> Plan:
-    return piece_d_essai(dossier, plans_de_travail=[{"id": "plan", "etiquette": "", "dimensions": "", "polygone": L, **champs}])
+    return piece_d_essai(dossier, plans_de_travail=[{"id": "plan", "etiquette": "", "dimensions": "", "polygone": EN_L, **champs}])
 
 
 @pytest.mark.parametrize("point, debut, fin", [
@@ -166,7 +155,7 @@ def test_une_cote_interieure_va_d_une_face_de_mur_a_l_autre(point: list[float], 
 def test_une_cote_interieure_est_arrondie_au_dixieme_de_mm(tmp_path: Path):
     # 1,6 - 0,035 - 0,1 = 1,465 m ; la distance entre les faces dessinees, 1,4649994 m, s'ecrirait 1,46
     *_, longueur_m = cote_interieure(tmp_path, 1.6, [0.5, 1.5], "horizontale")
-    assert f"{longueur_m:.2f}" == "1.47"
+    assert longueur_m == 1.465
 
 
 def test_une_cote_interieure_dont_le_point_est_dans_un_mur_arrete_le_programme(tmp_path: Path):

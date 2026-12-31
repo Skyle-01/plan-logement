@@ -10,7 +10,7 @@ import pytest
 from shapely.geometry import LineString, Polygon
 
 from depot import piece_d_essai
-from plan_logement.donnees.axes import ECHELLE_PX_PAR_M, px_x, px_y
+from plan_logement.donnees.axes import px_x, px_y
 from plan_logement.rendu.plan_svg import menuiseries_fixes_els
 from plan_logement.rendu.svg import FAUX_MUR_COL, NOIR
 from plan_logement.rendu.volumes import en_metres
@@ -46,7 +46,7 @@ def test_un_coffre_est_contre_la_face_interieure_et_deborde_de_chaque_cote(debut
     [(numero, emprise)] = plan.coffres_volets()
     assert numero == "F1"
     assert bornes_m(emprise) == pytest.approx(attendu, abs=1e-4)
-    assert emprise.area / ECHELLE_PX_PAR_M**2 == pytest.approx(1.2 * 0.2, abs=1e-4)
+    assert emprise.area / plan.S**2 == pytest.approx(1.2 * 0.2, abs=1e-4)
 
 
 def test_les_debords_d_une_menuiserie_nommee_suivent_le_debut_puis_la_fin_de_l_ouverture(tmp_path: Path):

@@ -6,10 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from depot import piece_d_essai
+from depot import calque_dessine, piece_d_essai
 from plan_logement.modele.plan import arrivees_condamnees, traversees
 from plan_logement.rendu.habillage import legende_plomberie
-from plan_logement.rendu.plan_svg import ecrire_svg
 from plan_logement.rendu.svg import (
     EAU_COULEURS,
     TUYAU_COULEURS,
@@ -134,32 +133,22 @@ def test_la_legende_donne_le_diametre_des_alimentations_sous_leur_texte(tmp_path
     assert textes["evacuation"] == "Évacuation (tuyau proposé)"
 
 
-@pytest.mark.parametrize("cles, entree", [
-    ({"cloisons": [[2, 0, 2, 3, "C1"]], "tuyaux": [tuyau("t", "froide", [1, 1], [3, 1], diametre_m=0.016)]}, "traversee"),
-    ({"arrivees_eau": [["a", "froide", 1, 2, "mur"]], "tuyaux": [tuyau("t", "froide", [1, 1], [3, 1], diametre_m=0.016)]}, "arrivee_condamnee"),
-    ({"arrivees_eau": [["a", "froide", 1, 1, "sol"]]}, "sortie_sol"),
-], ids=["traversee", "arrivee condamnee", "sortie du sol"])
-def test_la_legende_de_la_plomberie_ne_liste_une_marque_que_s_il_y_en_a(cles: dict, entree: str, tmp_path: Path):
+@pytest.mark.parametrize("cles, attendues", [
+    ({"cloisons": [[2, 0, 2, 3, "C1"]], "tuyaux": [tuyau("t", "froide", [1, 1], [3, 1], diametre_m=0.016)]}, {"traversee"}),
+    ({"arrivees_eau": [["a", "froide", 1, 2, "mur"]], "tuyaux": [tuyau("t", "froide", [1, 1], [3, 1], diametre_m=0.016)]}, {"arrivee_condamnee"}),
+    ({"arrivees_eau": [["a", "froide", 1, 1, "sol"]]}, {"sortie_sol"}),
+    ({"arrivees_eau": [["a", "froide", 1, 1, "mur"]], "tuyaux": [tuyau("t", "froide", [1, 1], [3, 1], diametre_m=0.016)]}, set()),
+], ids=["traversee", "arrivee condamnee", "sortie du sol", "aucune"])
+def test_la_legende_de_la_plomberie_ne_liste_une_marque_que_s_il_y_en_a(cles: dict, attendues: set[str], tmp_path: Path):
     marques = {"traversee", "arrivee_condamnee", "sortie_sol"}
-    assert marques & set(dict(legende_plomberie(piece_d_essai(tmp_path, **cles)))) == {entree}
+    assert marques & set(dict(legende_plomberie(piece_d_essai(tmp_path, **cles)))) == attendues
 
 
-def test_une_arrivee_qui_sort_d_un_mur_et_dont_part_un_tuyau_ne_demande_aucune_marque_en_legende(tmp_path: Path):
-    plan = piece_d_essai(tmp_path, arrivees_eau=[["a", "froide", 1, 1, "mur"]], tuyaux=[tuyau("t", "froide", [1, 1], [3, 1], diametre_m=0.016)])
-    assert not {"traversee", "arrivee_condamnee", "sortie_sol"} & set(dict(legende_plomberie(plan)))
-
-
-def svg_de_la_piece(dossier: Path, vue: list[str] | None, **cles: object) -> str:
-    """Le SVG, sans scan ni habillage, de la piece d'essai avec les cles donnees."""
-    plan = piece_d_essai(dossier, pieces={"piece": {"nom": "Piece", "genre": "piece", "point": [2, 1.5]}}, **cles)
-    ecrire_svg(plan, plan.nets(), dossier / "essai.svg", False, vue, [], 0.0, 0.0, [], [], dossier)
-    return (dossier / "essai.svg").read_text(encoding="utf-8")
-
-
-@pytest.mark.parametrize("vue, entete", [(None, 'id="plomberie" style="display:none"\n'), (["murs", "plomberie"], 'id="plomberie"\n')], ids=["sans vue", "vue qui le liste"])
-def test_le_calque_plomberie_est_masque_sauf_dans_une_vue_qui_le_liste(vue: list[str] | None, entete: str, tmp_path: Path):
-    assert entete in svg_de_la_piece(tmp_path, vue, arrivees_eau=[["essai", "froide", 1, 1, "mur"]])
+@pytest.mark.parametrize("vue, style", [(None, "display:none"), (["murs", "plomberie"], None)], ids=["sans vue", "vue qui le liste"])
+def test_le_calque_plomberie_est_masque_sauf_dans_une_vue_qui_le_liste(vue: list[str] | None, style: str | None, tmp_path: Path):
+    plan = piece_d_essai(tmp_path, arrivees_eau=[["essai", "froide", 1, 1, "mur"]])
+    assert calque_dessine(plan, tmp_path, "plomberie", vue).get("style") == style
 
 
 def test_un_plan_sans_plomberie_n_a_pas_de_calque_plomberie(tmp_path: Path):
-    assert 'id="plomberie"' not in svg_de_la_piece(tmp_path, None)
+    assert calque_dessine(piece_d_essai(tmp_path), tmp_path, "plomberie") is None

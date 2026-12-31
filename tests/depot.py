@@ -5,6 +5,7 @@ import re
 import shutil
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
@@ -18,6 +19,7 @@ from plan_logement.rendu.maquette import (
     objets_maquette,
     reglages_maquette,
 )
+from plan_logement.rendu.plan_svg import ecrire_svg
 from plan_logement.rendu.volumes import Objet
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -64,6 +66,13 @@ def objet_d_essai(ident: str, x: float, y: float, largeur: float, profondeur: fl
     """Un objet rectangle (en m) dont le coin sud-ouest est en (x, y). Ses cotes : 0 au sud, 1 a l'est, 2 au nord, 3 a l'ouest."""
     polygone = [[x, y], [x + largeur, y], [x + largeur, y + profondeur], [x, y + profondeur]]
     return {"id": ident, "etiquette": "", "dimensions": "", "polygone": polygone, **champs}
+
+
+def calque_dessine(plan: Plan, dossier: Path, calque: str, vue: list[str] | None = None) -> ET.Element | None:
+    """Le calque d'id `calque` dans le SVG du plan, ecrit dans `dossier` sans scan, surfaces ni habillage ; None s'il n'y est pas. vue : les calques visibles, tous sans elle."""
+    svg = dossier / "essai.svg"
+    ecrire_svg(plan, {}, svg, False, vue, [], 0.0, 0.0, [], [], dossier)
+    return ET.parse(svg).getroot().find(f".//*[@id='{calque}']")
 
 
 def copier_donnees(dossier: Path) -> Path:

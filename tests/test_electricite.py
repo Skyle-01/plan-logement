@@ -2,7 +2,6 @@
 
 Lancer : <python du venv> -m pytest
 """
-import json
 from pathlib import Path
 
 import pytest
@@ -185,16 +184,15 @@ def test_un_plan_sans_base_n_a_aucune_prise_existante(tmp_path: Path):
     assert piece_d_essai(tmp_path, electricite=[["prise", "a", 1.0, 0.1]]).prises_existantes == set()
 
 
-@pytest.mark.parametrize("base", [[["prise", "p", 1.0, 0.1]], []], ids=["base avec une prise", "base sans electricite"])
-def test_un_plan_derive_porte_l_electricite_de_sa_base_meme_quand_il_redefinit_la_sienne(base: list, tmp_path: Path):
-    plan_avec_base(tmp_path, [["prise", "a", 3.0, 0.1]], base)
-    if not base:  # la base n'a pas la cle du tout
-        contenu = json.loads((tmp_path / "base.json").read_text(encoding="utf-8"))
-        del contenu["electricite"]
-        ecrire_json(tmp_path / "base.json", contenu)
-    attendu = charger(tmp_path / "base.json").get("electricite", [])
-    assert [e[1] for e in attendu] == [e[1] for e in base]
-    assert charger(tmp_path / "essai.json")["electricite_base"] == attendu
+def test_un_plan_derive_porte_l_electricite_de_sa_base_meme_quand_il_redefinit_la_sienne(tmp_path: Path):
+    plan_avec_base(tmp_path, [["prise", "a", 3.0, 0.1]], [["prise", "p", 1.0, 0.1]])
+    assert charger(tmp_path / "essai.json")["electricite_base"] == [["prise", "p", px_x(1.0), px_y(0.1)]]
+
+
+def test_un_plan_dont_la_base_n_a_pas_d_electricite_a_une_electricite_base_vide(tmp_path: Path):
+    piece_d_essai(tmp_path)  # essai.json, la base
+    derive = ecrire_json(tmp_path / "derive.json", {"base": "essai.json", "electricite": [["prise", "a", 3.0, 0.1]]})
+    assert charger(derive)["electricite_base"] == []
 
 
 def test_un_plan_sans_base_n_a_pas_de_cle_electricite_base(tmp_path: Path):

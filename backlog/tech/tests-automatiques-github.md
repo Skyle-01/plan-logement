@@ -24,3 +24,4 @@ Un échec est attendu sous Linux : `test_edge_introuvable_nomme_les_deux_dossier
 
 ## Journal
 - 2026-12-30 : sujet créé. Rien n'est commencé.
+- 2026-12-31 : `.github/workflows/tests.yml` écrit, ses étapes essayées sous Windows dans un clone neuf. `test_edge_introuvable_nomme_les_deux_dossiers` accepte le `/` que Linux met dans le chemin. Étape suivante : pousser `main`, lire le résultat sous les deux systèmes, puis corriger la phrase du README.

@@ -80,6 +80,7 @@ Les JSON sont en mètres. `charger()` convertit une fois en px du dessin, et le 
 
 ## Tests
 
+- `.github/workflows/tests.yml` lance ruff et les tests sur GitHub, sous Windows et sous Linux, à chaque push sur `main` et à chaque pull request.
 - `tests/test_exemple.py` régénère les SVG, les infos, la maquette et la fiche de l'exemple, et les compare à ceux de `exemple/plans/`, avec la première ligne qui diffère. Les PNG ne sont pas comparés.
 - Les autres tests portent sur un module, avec des formes simples ou les données de l'exemple.
 - L'exemple n'utilise pas toutes les clés. Les messages `ATTENTION` et les formes 3D se testent donc dans une pièce d'essai (`piece_d_essai` de `tests/depot.py`) : `tests/test_controles.py` donne pour un message un cas qui le produit et des cas voisins sans message, `tests/test_formes.py` construit chaque forme de `FORMES` et échoue si une nouvelle forme n'a pas d'essai.

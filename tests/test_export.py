@@ -103,5 +103,5 @@ def test_edge_introuvable_nomme_les_deux_dossiers(tmp_path: Path, monkeypatch: p
     monkeypatch.setattr(export, "EDGE", tmp_path / "absent.exe")
     with pytest.raises(SystemExit) as arret:
         export.rendre("<html></html>", tmp_path / "rendu.png")
-    message = str(arret.value)
+    message = str(arret.value).replace("/", "\\")  # sous Linux, Path joint le dossier et la suite par un /
     assert "Edge introuvable" in message and "C:\\Program Files (x86)\\Microsoft" in message and "C:\\Program Files\\Microsoft" in message

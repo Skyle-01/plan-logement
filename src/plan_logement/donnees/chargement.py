@@ -26,6 +26,10 @@ GROUPES_DE_LISTES_AVEC_ID = (
 )
 
 
+def ids_en_double(ids: list[str]) -> list[str]:
+    return sorted({i for i in ids if ids.count(i) > 1})
+
+
 def verifier(donnees: dict, nom: str) -> None:
     """Arrete le programme, en nommant le fichier, si une cle obligatoire manque ou si un id est en double (CLES_AVEC_ID, GROUPES_DE_LISTES_AVEC_ID)."""
     manquantes = [cle for cle in CLES_OBLIGATOIRES if cle not in donnees]
@@ -33,9 +37,17 @@ def verifier(donnees: dict, nom: str) -> None:
         raise SystemExit(f"{nom} : cle obligatoire absente {', '.join(manquantes)} (cles du format : docs/donnees.md)")
     groupes = [[objet["id"] for cle in CLES_AVEC_ID for objet in donnees.get(cle, [])]]
     groupes += [[entree[place] for cle, place in groupe for entree in donnees.get(cle, [])] for groupe in GROUPES_DE_LISTES_AVEC_ID]
-    doubles = sorted({i for ids in groupes for i in ids if ids.count(i) > 1})
+    doubles = sorted({i for ids in groupes for i in ids_en_double(ids)})
     if doubles:
         raise SystemExit(f"{nom} : id en double {', '.join(doubles)}")
+
+
+def verifier_releve(releve: dict, nom: str) -> None:
+    """Arrete le programme, en nommant le fichier `nom`, si deux entrees de la cle mesures du releve laser, ou deux de sa cle menuiseries, ont le meme id : la derniere remplacerait l'autre."""
+    for cle in ("mesures", "menuiseries"):
+        doubles = ids_en_double([entree["id"] for entree in releve.get(cle, [])])
+        if doubles:
+            raise SystemExit(f"{nom} : id en double {', '.join(doubles)} (cle {cle})")
 
 
 def lire_json(chemin: Path) -> dict:

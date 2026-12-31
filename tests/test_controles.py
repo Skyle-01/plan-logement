@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from depot import objet_d_essai, piece_d_essai
+from depot import objet_d_essai, piece_d_essai, tuyau
 from plan_logement.modele.controles import (
     coffres_sur_objets,
     controles,
@@ -41,26 +41,19 @@ def coffre(**champs: object) -> dict:
 A = objet_d_essai("a", 1.0, 1.0, 0.5, 0.5)
 LIT_HAUT = {"poteaux_m": [0.08, 0.08], "couchage_m": 1.8, "hauteur_m": 1.95}
 PORTE_FIXE = {"id": "porte_entree", "numero": "D1", "nom": "Entree", "debut": [1.0, 0.0], "fin": [1.8, 0.0], "gonds": "debut", "ouvre": "nord"}
-
 ARRIVEE_FROIDE = [["arrivee", "froide", 1, 1, "mur"]]
-
-
-def tuyau_d_eau(genre: str, x: float) -> list[dict]:
-    """Un tuyau d'alimentation qui part de (x, 1)."""
-    return [{"id": "essai", "type": genre, "points": [[x, 1], [3, 1]], "diametre_m": 0.016}]
-
 
 # (message, cles qui le produisent, cles voisines qui n'en produisent aucun)
 CAS = {
     "tuyau d'eau qui part a cote de l'arrivee": (
         "le tuyau essai ne part pas d'une arrivee d'eau froide",
-        {"arrivees_eau": ARRIVEE_FROIDE, "tuyaux": tuyau_d_eau("froide", 1.02)},
-        [{"arrivees_eau": ARRIVEE_FROIDE, "tuyaux": tuyau_d_eau("froide", 1.009)}],
+        {"arrivees_eau": ARRIVEE_FROIDE, "tuyaux": [tuyau("essai", "froide", [1.02, 1], [3, 1], diametre_m=0.016)]},
+        [{"arrivees_eau": ARRIVEE_FROIDE, "tuyaux": [tuyau("essai", "froide", [1.009, 1], [3, 1], diametre_m=0.016)]}],
     ),
     "tuyau d'eau qui part d'une arrivee de l'autre type": (
         "le tuyau essai ne part pas d'une arrivee d'eau chaude",
-        {"arrivees_eau": ARRIVEE_FROIDE, "tuyaux": tuyau_d_eau("chaude", 1)},
-        [{"evacuations": [["ev", 3, 1, 0.1]], "tuyaux": [{"id": "essai", "type": "evacuation", "points": [[1, 1], [3, 1]]}]}],  # une evacuation part d'un appareil
+        {"arrivees_eau": ARRIVEE_FROIDE, "tuyaux": [tuyau("essai", "chaude", [1, 1], [3, 1], diametre_m=0.016)]},
+        [{"evacuations": [["ev", 3, 1, 0.1]], "tuyaux": [tuyau("essai", "evacuation", [1, 1], [3, 1])]}],  # une evacuation part d'un appareil
     ),
     "mur en beton qui depasse d'une cloison": (
         "le bout du mur en beton E9 depasse de 6.5 cm derriere le mur ou il s'arrete",

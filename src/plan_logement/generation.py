@@ -9,7 +9,7 @@ import io
 from pathlib import Path
 
 from plan_logement.donnees.axes import ECHELLE_PX_PAR_M, alignements
-from plan_logement.donnees.chargement import charger, lire_json
+from plan_logement.donnees.chargement import charger, lire_json, verifier_releve
 from plan_logement.donnees.logement import lire_logement
 from plan_logement.export import (
     TRAVAIL,
@@ -45,7 +45,6 @@ from plan_logement.modele.releve import (
     longueur_mesuree,
     releve_des_tableaux,
     statut_mur,
-    verifier_ids,
 )
 from plan_logement.modele.travaux import (
     bilan,
@@ -133,11 +132,11 @@ def generer_plan(projet: Projet, chemin: Path, sortie: Path, filigrane: bool = T
 
 
 def releve_laser(projet: Projet) -> dict | None:
-    """Le releve au metre laser du plan actuel (donnees/releve-actuel.json) : cles mesures, troncons, le_long, non_mesurables et menuiseries. None sans le fichier. Un id en double arrete le programme (verifier_ids)."""
+    """Le releve au metre laser du plan actuel (donnees/releve-actuel.json) : cles mesures, troncons, le_long, non_mesurables et menuiseries. None sans le fichier. Un id en double arrete le programme (verifier_releve)."""
     if not projet.releve.is_file():
         return None
     releve = lire_json(projet.releve)
-    verifier_ids(releve, projet.releve.name)
+    verifier_releve(releve, projet.releve.name)
     return releve
 
 

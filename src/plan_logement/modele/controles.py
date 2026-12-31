@@ -160,16 +160,14 @@ def murs_beton_qui_depassent(plan: Plan) -> list[str]:
     """Messages ATTENTION pour un mur en beton interieur dont le bout carre ressort derriere le mur, plus mince, ou il s'arrete : longueurs_murs compte ce bout.
     C'est un morceau du mur, coupe du reste par les autres murs, qui n'a rien de la partie le long de l'axe. Un mur qui traverse une cloison n'est pas signale."""
     lignes: list[str] = []
-    contour = plan.contour_beton()
-    surfaces = plan.surfaces_beton() + plan.surfaces_cloisons()
     for i, m in enumerate(plan.murs_beton):
         demi = m.epaisseur / 2
         le_long_de_l_axe = m.axe().buffer(demi, cap_style="flat")
         axe = avec_bouts_carres(m.axe(), demi)
-        morceaux = get_parts(m.surface().difference(unary_union([contour] + [s for source, s in surfaces if source is not m])))
+        morceaux = [p for p in get_parts(m.surface().difference(plan.autres_murs(m))) if p.area > SEUIL_PX2 and p.intersection(le_long_de_l_axe).area <= SEUIL_PX2]
         for bout in (Point(axe.coords[0]), Point(axe.coords[-1])):
             for morceau in morceaux:
-                if morceau.distance(bout) < TOLERANCE_PX and morceau.area > SEUIL_PX2 and morceau.intersection(le_long_de_l_axe).area <= SEUIL_PX2:
+                if morceau.distance(bout) < TOLERANCE_PX:
                     lignes.append(f"ATTENTION : le bout du mur en beton {m.numero or f'murs_beton[{i}]'} depasse de {axe.intersection(morceau).length / plan.S * 100:.1f} cm derriere le mur ou il s'arrete, "
                                   f"et sa longueur le compte : arreter son axe a {demi / plan.S * 100:.0f} cm de la face de ce mur")
     return lignes

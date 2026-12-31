@@ -475,6 +475,12 @@ class Plan:
         """Les murs epais : le beton (contour et murs interieurs), les cloisons, la colonne, les verrieres et les coins des joints en biais, sans faux murs ni limites ouvertes."""
         return unary_union([self.beton()] + [surface for _, surface in self.surfaces_cloisons()])
 
+    def autres_murs(self, mur: Mur) -> BaseGeometry:
+        """Les murs epais sans `mur`, un des objets de murs_beton, cloisons, colonne ou verrieres. Elargis de TOLERANCE_PX, qui bouche les franges de quelques millipixels
+        entre deux murs qui se touchent (voir zones)."""
+        surfaces = self.surfaces_beton() + self.surfaces_cloisons()
+        return unary_union([self.contour_beton()] + [surface for source, surface in surfaces if source is not mur]).buffer(TOLERANCE_PX)
+
     def objets_poses(self) -> list[dict]:
         """Les equipements, les meubles et les radiateurs (les plans de travail sont a part)."""
         return self.equipements + self.mobilier + self.radiateurs
@@ -667,20 +673,16 @@ def longueurs_murs(plan: Plan) -> list[dict]:
     """Une entree par mur numerote : numero, genre (celui du Mur), epaisseur_m (None pour une separation sans epaisseur),
     interieur_m (de face a face ; pour un mur exterieur, la face interieure), exterieur_m (mur exterieur seulement), debut et fin (px) de la partie libre (pour un mur exterieur, de sa face interieure)."""
     interieures, exterieures = plan.cotes(), plan.cotes(exterieur=True)
-    contour = plan.contour_beton()
-    surfaces = plan.surfaces_beton() + plan.surfaces_cloisons()  # les murs de ces surfaces sont les objets de murs_numerotes : on se compare par identite
     res = []
     for i, m in enumerate(plan.murs_numerotes):  # les murs exterieurs viennent d'abord, dans l'ordre du contour : i est leur indice dans interieures
         mur = {"numero": m.numero, "genre": m.genre, "epaisseur_m": None if m.epaisseur is None else m.epaisseur / plan.S}
         if m.genre == "exterieur":
             res.append({**mur, "interieur_m": interieures[i][3], "exterieur_m": exterieures[i][3], "debut": interieures[i][0], "fin": interieures[i][1]})
             continue
-        # la fermeture de TOLERANCE_PX bouche les franges de quelques millipixels entre deux murs qui se touchent (voir Plan.zones)
-        autres = unary_union([contour] + [s for source, s in surfaces if source is not m]).buffer(TOLERANCE_PX)
         axe = m.axe()
         if m.genre == "beton":  # bouts carres : le mur commence une demi-epaisseur avant le bout de son axe ; sans elle, un mur qui part de la face d'une cloison n'aurait aucune longueur de face
             axe = avec_bouts_carres(axe, m.epaisseur / 2)
-        debut, fin = partie_libre(axe, autres)
+        debut, fin = partie_libre(axe, plan.autres_murs(m))
         res.append({**mur, "interieur_m": math.dist(debut, fin) / plan.S, "debut": debut, "fin": fin})
     return res
 
@@ -831,14 +833,13 @@ def traversees(plan: Plan) -> list[tuple[str, str, Pt]]:
     """Les passages des tuyaux dans les murs, calcules sur le dessin : (id du tuyau, numero du mur, centre en px de la partie du tuyau dans le mur) pour chaque tuyau
     et chaque mur numerote qui a une epaisseur dont la surface, amincie de TOLERANCE_PX de chaque cote, coupe le trace : un tuyau qui touche une face, ou la longe, n'y entre que d'un arrondi et ne compte pas. Dans l'ordre des tuyaux, puis des murs."""
     res = []
+    murs = [(m.numero, m.surface().buffer(-TOLERANCE_PX)) for m in plan.murs_numerotes if m.epaisseur is not None]
     for ident, _, points, _ in plan.tuyaux:
         trace = LineString(points)
-        for m in plan.murs_numerotes:
-            if m.epaisseur is None:
-                continue
-            dedans = trace.intersection(m.surface().buffer(-TOLERANCE_PX))
+        for numero, surface in murs:
+            dedans = trace.intersection(surface)
             if dedans.length > 0:
-                res.append((ident, m.numero, (dedans.centroid.x, dedans.centroid.y)))
+                res.append((ident, numero, (dedans.centroid.x, dedans.centroid.y)))
     return res
 
 

@@ -68,6 +68,11 @@ def objet_d_essai(ident: str, x: float, y: float, largeur: float, profondeur: fl
     return {"id": ident, "etiquette": "", "dimensions": "", "polygone": polygone, **champs}
 
 
+def tuyau(ident: str, genre: str, *points: list[float], **champs: object) -> dict:
+    """Un objet de la cle tuyaux ; une alimentation sans champs n'a pas de diametre."""
+    return {"id": ident, "type": genre, "points": list(points), **champs}
+
+
 def calque_dessine(plan: Plan, dossier: Path, calque: str, vue: list[str] | None = None) -> ET.Element | None:
     """Le calque d'id `calque` dans le SVG du plan, ecrit dans `dossier` sans scan, surfaces ni habillage ; None s'il n'y est pas. vue : les calques visibles, tous sans elle."""
     svg = dossier / "essai.svg"

@@ -98,15 +98,6 @@ def longueurs_par_mur(releve: dict) -> dict[str, float]:
     return longueurs_par_troncons(releve.get("troncons", {}), releve["mesures"]) | le_long
 
 
-def verifier_ids(releve: dict, nom: str) -> None:
-    """Arrete le programme, en nommant le fichier `nom`, si deux entrees de la cle mesures, ou deux de la cle menuiseries, ont le meme id : la derniere remplacerait l'autre."""
-    for cle in ("mesures", "menuiseries"):
-        ids = [entree["id"] for entree in releve.get(cle, [])]
-        doubles = sorted({i for i in ids if ids.count(i) > 1})
-        if doubles:
-            raise SystemExit(f"{nom} : id en double {', '.join(doubles)} (cle {cle})")
-
-
 def verifier_numeros(releve: dict, actuel: Plan) -> None:
     """Arrete le programme si le releve nomme un mur, une fenetre ou une porte que le plan actuel n'a pas : la mesure serait ignoree sans message."""
     murs = {m.numero for m in actuel.murs_numerotes}

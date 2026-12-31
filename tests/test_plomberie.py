@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from depot import calque_dessine, piece_d_essai
+from depot import calque_dessine, piece_d_essai, tuyau
 from plan_logement.modele.plan import arrivees_condamnees, traversees
 from plan_logement.rendu.habillage import legende_plomberie
 from plan_logement.rendu.svg import (
@@ -53,11 +53,6 @@ def test_la_lettre_s_est_ecrite_pour_une_arrivee_qui_sort_du_sol_et_pas_pour_un_
     sol = arrivee_eau_el("essai", "chaude", 10.0, 20.0, sol=True)
     assert ">S</text>" in sol and 'id="sortie_sol_essai"' in sol and f"fill:{EAU_COULEURS['chaude']}" in sol
     assert "<text" not in arrivee_eau_el("essai", "chaude", 10.0, 20.0)
-
-
-def tuyau(ident: str, genre: str, *points: list[float], **champs: object) -> dict:
-    """Un objet de la cle tuyaux ; une alimentation sans champs n'a pas de diametre."""
-    return {"id": ident, "type": genre, "points": list(points), **champs}
 
 
 def test_une_alimentation_demande_un_diametre(tmp_path: Path):

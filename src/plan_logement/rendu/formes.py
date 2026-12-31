@@ -480,8 +480,8 @@ def dressing(e: dict, plan: Plan, plafond_m: float) -> list[Objet]:
     p = PLANCHE_M * m
     fond = avant - facade  # face arriere des facades fermees : la limite avant de l'interieur
     d_milieu = (p + fond) / 2  # mi-profondeur de l'interieur
-    z_haut_vide = z_corniche - p  # dessous du dessus du meuble
-    z_sol_bas, z_plafond_bas = z_socle + p, z_bas - p  # plancher et dessous de la planche du milieu, pour la partie basse
+    z_haut_vide = z_corniche - PLANCHE_M  # dessous du dessus du meuble
+    z_sol_bas, z_plafond_bas = z_socle + PLANCHE_M, z_bas - PLANCHE_M  # plancher et dessous de la planche du milieu, pour la partie basse
 
     def bornes(k: int) -> tuple[float, float]:
         """Les limites (px) de l'interieur de la paire k, de cote a cote ou de cloison a cloison."""

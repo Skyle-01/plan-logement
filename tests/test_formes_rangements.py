@@ -30,11 +30,22 @@ from plan_logement.rendu.formes import (
     RETRAIT_POIGNEE_M,
     SAILLIE_POIGNEE_M,
     SOCLE_M,
+    TABLETTE_PENDERIE_M,
     TIRAGE_TIROIR_M,
     TRINGLE_M,
 )
 from plan_logement.rendu.volumes import Face, Objet, Point3D
-from test_formes import ESSAIS, PLAFOND_M, Essai, X, Y, boite, centres, construire
+from test_formes import (
+    ESSAIS,
+    PLAFOND_M,
+    Essai,
+    X,
+    Y,
+    boite,
+    centres,
+    construire,
+    hauteurs,
+)
 
 BIBLIOTHEQUE = ESSAIS["bibliotheque"]
 EN_HAUTEUR = ESSAIS["bibliotheque en hauteur"]
@@ -248,6 +259,19 @@ def test_un_dressing_a_une_tringle_dans_la_premiere_et_la_derniere_paire(dressin
     assert min(hauteurs) == pytest.approx(HAUTEUR_TRINGLE_M - TRINGLE_M / 2)
     assert max(hauteurs) == pytest.approx(HAUTEUR_TRINGLE_M + TRINGLE_M / 2)
     assert len(tringles.faces) == 2 * 8  # une tringle (un pave) dans chacune des deux penderies
+
+
+def test_le_dessus_le_plancher_et_le_milieu_d_un_dressing_ont_l_epaisseur_d_une_planche(dressing: dict[str, Objet]):
+    dessous_du_dessus = HAUTEUR - CORNICHE_M - PLANCHE_M
+    attendues = {round(z, 4) for z in (SOCLE_M + PLANCHE_M, HAUT_BAS_M - PLANCHE_M, dessous_du_dessus)}
+    assert attendues <= hauteurs(dressing["essai"])
+
+
+def test_un_dressing_a_du_linge_plie_en_bas_et_sur_la_tablette_des_penderies(dressing: dict[str, Objet]):
+    poses = {z for nom, objet in dressing.items() if nom.startswith("essai_vetements_") for z in hauteurs(objet)}
+    plancher, plafond = SOCLE_M + PLANCHE_M, HAUT_BAS_M - PLANCHE_M
+    # en bas de la derniere paire : une pile sur le plancher, une autre sur l'etagere a mi-hauteur ; en haut des paires des bouts : une pile sur la tablette
+    assert {round(z, 4) for z in (plancher, (plancher + plafond) / 2, TABLETTE_PENDERIE_M)} <= poses
 
 
 def test_les_vetements_d_un_dressing_sont_dans_le_meuble_entre_le_plancher_et_le_dessus(dressing: dict[str, Objet], tmp_path: Path):

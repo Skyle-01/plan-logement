@@ -13,6 +13,7 @@ from plan_logement.modele.plan import (
     Plan,
     Pt,
     arc_balaye,
+    au_cm_pres,
     avec_bouts_carres,
     balayage,
     etage,
@@ -174,6 +175,12 @@ def murs_beton_qui_depassent(plan: Plan) -> list[str]:
     return lignes
 
 
+def tuyaux_sans_arrivee(plan: Plan) -> list[str]:
+    """Messages ATTENTION pour un tuyau d'eau froide ou chaude dont le premier point n'est pas, a 1 cm pres, sur une arrivee d'eau du meme type."""
+    return [f"ATTENTION : le tuyau {ident} ne part pas d'une arrivee d'eau {genre}" for ident, genre, points, _ in plan.tuyaux
+            if genre != "evacuation" and not any(type_arrivee == genre and au_cm_pres(points[0], (x, y), plan.S) for _, type_arrivee, x, y, _ in plan.arrivees_eau)]
+
+
 def ecart_aux_axes(points: tuple[Pt, Pt], axes: list[BaseGeometry]) -> float:
     """Distance (px) du point le plus ecarte a l'axe le plus proche de lui."""
     return max(min(axe.distance(Point(p)) for axe in axes) for p in points)
@@ -183,7 +190,7 @@ def controles(plan: Plan) -> list[str]:
     """Les lignes a afficher, sans rien corriger : un message ATTENTION pour un equipement, un meuble ou un radiateur dans un mur ou sur un autre
     (sauf un objet tout entier au-dessus de l'autre, d'apres base_m et hauteur_m ; sous un lit haut, champ poteaux_m, l'espace libre commence sous son cadre : un bureau plus bas que le cadre n'est pas signale), un battant sur un equipement ou un autre battant, un degagement (cle degagement) bloque devant un equipement et un couloir plus etroit que la cle largeur_passage_m (Plan.largeur_passage_m) ;
     un petit ecart entre un objet et un mur ou un autre objet, une taille nominale non tenue (voir ecarts_et_tailles) ;
-    un symbole electrique qui n'est plus sur la face d'un mur et un radiateur a 5 cm ou plus de tout mur (voir murs_quittes) ; un mur en beton dont le bout ressort derriere une cloison (voir murs_beton_qui_depassent) ;
+    un symbole electrique qui n'est plus sur la face d'un mur et un radiateur a 5 cm ou plus de tout mur (voir murs_quittes) ; un mur en beton dont le bout ressort derriere une cloison (voir murs_beton_qui_depassent) ; un tuyau d'eau qui ne part pas d'une arrivee du meme type (voir tuyaux_sans_arrivee) ;
     un montant de porte a plus de 2 cm de l'axe d'un mur ; un bout de fenetre ou de porte fixe a plus de 2 cm de l'axe du contour et des murs en beton ; un couloir dont un bout n'entre pas
     dans un obstacle ; la largeur de chaque couloir, meme sans alerte (un couloir etroit dont la largeur est acceptee, cle accepte_m, n'est pas une alerte).
     Les quasi-alignements sont dans alignements() de axes.py."""
@@ -232,6 +239,7 @@ def controles(plan: Plan) -> list[str]:
     lignes += ecarts_et_tailles(plan, murs, {**objets, **{e["id"]: Polygon(e["polygone"]) for e in plan.plans_de_travail}}, etages)
     lignes += murs_quittes(plan)
     lignes += murs_beton_qui_depassent(plan)
+    lignes += tuyaux_sans_arrivee(plan)
     libre = sol_libre(plan)
     for nom, x1, y1, x2, y2, _, accepte in plan.couloirs:
         segment = segment_libre(libre, x1, y1, x2, y2)

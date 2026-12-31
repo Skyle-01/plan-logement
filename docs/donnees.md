@@ -146,7 +146,7 @@ Un `id` en double dans une de ces listes arrête le programme. `electricite` et 
 | `diametre_bouches_m` | nombre | diamètre des bouches, le même pour toutes ; 0,125 sans elle |
 | `evacuations` | `[id, x, y, diametre_m]` | évacuations d'eau existantes |
 | `arrivees_eau` | `[id, type, x, y, sortie]` | arrivées d'eau existantes. `type` : `froide` ou `chaude` ; `sortie` : `mur` ou `sol`. Dans le calque `plomberie` |
-| `tuyaux` | `[{"id", "type", "points", "diametre_m"?}]` | tracé proposé d'un tuyau, une ligne brisée. `type` : `froide` ou `chaude`, avec `diametre_m`, à faire partir d'une arrivée du même type (le programme ne le vérifie pas) ; ou `evacuation`, sans `diametre_m`, qui finit à 1 cm près sur une évacuation et prend son diamètre. Les murs traversés sont trouvés par le programme et affichés |
+| `tuyaux` | `[{"id", "type", "points", "diametre_m"?}]` | tracé proposé d'un tuyau, une ligne brisée. `type` : `froide` ou `chaude`, avec `diametre_m`, qui part à 1 cm près d'une arrivée du même type, sinon un `ATTENTION` le signale ; ou `evacuation`, sans `diametre_m`, qui finit à 1 cm près sur une évacuation et prend son diamètre. Les murs traversés sont trouvés par le programme et affichés |
 | `luminaires_fixes` | `[id, x, y]` | points lumineux qui ne bougent pas, marqués F. Dans la maquette, un plafonnier pour chacun, sauf hors du contour |
 | `electricite` | `[genre, id, x, y, nombre?]` | symboles électriques. `genre` : `prise`, `interrupteur`, `volet` (bouton de volet), `tableau`, `applique` ou `spot`. `nombre` : plusieurs au même endroit. Un point est sur la face d'un mur, sauf un spot ou un symbole placé dans un plan de travail |
 | `commandes` | `{id d'interrupteur: [id de lampe, ...]}` | un trait en pointillé de l'interrupteur à chaque lampe qu'il commande |
@@ -287,6 +287,7 @@ Une ligne `ATTENTION` avertit et ne corrige rien. Les contrôles signalent :
 - un dégagement bloqué, ou un passage de la clé `couloirs` trop étroit ;
 - un vantail de fenêtre au-dessus d'un objet plus haut que l'allège, un objet trop haut sous un coffre de volet ou une poutre ;
 - un symbole électrique qui n'est plus sur la face d'un mur, un radiateur loin de tout mur ;
+- un tuyau d'eau qui ne part pas d'une arrivée du même type (`froide` ou `chaude`) ;
 - un mur en béton intérieur dont le bout ressort derrière la cloison où il s'arrête ;
 - un tableau trop long pour sa place (15 lignes, soit 30 murs en deux colonnes ; 13 lignes pour les menuiseries avec un relevé laser).
 

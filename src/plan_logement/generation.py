@@ -45,6 +45,7 @@ from plan_logement.modele.releve import (
     longueur_mesuree,
     releve_des_tableaux,
     statut_mur,
+    verifier_ids,
 )
 from plan_logement.modele.travaux import (
     bilan,
@@ -118,7 +119,7 @@ def generer_plan(projet: Projet, chemin: Path, sortie: Path, filigrane: bool = T
     afficher_surfaces(plan, nets, total, attendu if est_actuel else None)
     # les mesures laser sont faites sur le plan actuel : une longueur du futur n'est confirmee que si elle va des memes faces de mur que dans l'actuel
     releve_lu = releve_laser(projet)
-    releve = None if releve_lu is None else releve_des_tableaux(releve_lu, espace_libre(actuel), donnees_actuel["axes"])
+    releve = None if releve_lu is None else releve_des_tableaux(releve_lu, actuel, donnees_actuel["axes"])
     menuiseries = hauteurs_connues([] if releve_lu is None else releve_lu.get("menuiseries", []), donnees.get("hauteurs_menuiseries", {}))
     for ligne in (alignements(donnees) + controles(plan) + vantaux_sur_objets(plan, menuiseries) + coffres_sur_objets(plan, menuiseries)
                   + poutres_sur_objets(plan, donnees.get("hauteur_plafond_m"))):
@@ -132,10 +133,12 @@ def generer_plan(projet: Projet, chemin: Path, sortie: Path, filigrane: bool = T
 
 
 def releve_laser(projet: Projet) -> dict | None:
-    """Le releve au metre laser du plan actuel (donnees/releve-actuel.json) : cles mesures, troncons, le_long, non_mesurables et menuiseries. None sans le fichier."""
+    """Le releve au metre laser du plan actuel (donnees/releve-actuel.json) : cles mesures, troncons, le_long, non_mesurables et menuiseries. None sans le fichier. Un id en double arrete le programme (verifier_ids)."""
     if not projet.releve.is_file():
         return None
-    return lire_json(projet.releve)
+    releve = lire_json(projet.releve)
+    verifier_ids(releve, projet.releve.name)
+    return releve
 
 
 def exiger_futur(projet: Projet, commande: str) -> None:
@@ -303,6 +306,7 @@ def afficher_ecarts(projet: Projet) -> None:
         raise SystemExit(f"{projet.releve.name} absent : la commande ecarts compare le releve laser au plan actuel (docs/donnees.md)")
     donnees = charger(projet.actuel)
     plan = Plan(donnees)
+    releve = releve_des_tableaux(releve_lu, plan, donnees["axes"])
     libre = espace_libre(plan)
     print(f"{'mesure':<14} {'dessine':>8} {'mesure':>8} {'ecart':>8} {'%':>6}  nom")
     for m in releve_lu["mesures"]:
@@ -310,7 +314,6 @@ def afficher_ecarts(projet: Projet) -> None:
         mesure = longueur_mesuree(m)
         ecart = mesure - dessine
         print(f"{m['id']:<14} {dessine:8.3f} {mesure:8.3f} {ecart:+8.3f} {ecart / dessine * 100:+6.1f}  {m['nom']}")
-    releve = releve_des_tableaux(releve_lu, libre, donnees["axes"])
     statuts = [(m["numero"], statut_mur(m, releve)) for m in longueurs_murs(plan)]
     non_releves = [numero for numero, statut in statuts if statut == MUR_NON_RELEVE]
     non_mesurables = [f"{numero} ({releve.non_mesurables[numero]})" for numero, statut in statuts if statut == MUR_NON_MESURABLE]

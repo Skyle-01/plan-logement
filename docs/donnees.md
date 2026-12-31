@@ -255,7 +255,7 @@ Une autre clé, ou une clé incomplète, arrête le programme.
 
 `donnees/releve-actuel.json` contient les mesures faites sur place. La commande `ecarts` les compare au plan dessiné. Dans les tableaux, une longueur ou une largeur qu'aucune mesure ne confirme à 1 cm près est écrite en rouge, comme la hauteur d'une ouverture que le relevé ne donne pas. Sans ce fichier, tout est noir.
 
-La commande `releve` écrit une fiche à remplir (`plans/actuel-releve.md`). Le programme ne la relit pas : reporter les mesures dans ce JSON. Seule la clé `mesures` est obligatoire.
+La commande `releve` écrit une fiche à remplir (`plans/actuel-releve.md`). Le programme ne la relit pas : reporter les mesures dans ce JSON. Seule la clé `mesures` est obligatoire. Deux entrées de même `id` dans `mesures` ou dans `menuiseries` arrêtent le programme, comme un numéro de mur, de fenêtre ou de porte que le plan actuel n'a pas.
 
 | Clé | Forme | Sens |
 |---|---|---|

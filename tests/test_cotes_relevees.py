@@ -134,8 +134,20 @@ def longueurs_colorees(dossier: Path, plan: Plan) -> dict:
     """La cellule Int. de chaque mur de `plan`, avec le releve RELEVE fait sur le plan actuel (LOGEMENT, ecrit dans `dossier`/actuel)."""
     (dossier / "actuel").mkdir()
     actuel = piece_d_essai(dossier / "actuel", **LOGEMENT)
-    releve = releve_des_tableaux(RELEVE, espace_libre(actuel), charger(dossier / "actuel" / "essai.json")["axes"])
+    releve = releve_des_tableaux(RELEVE, actuel, charger(dossier / "actuel" / "essai.json")["axes"])
     return {ligne[0]: ligne[3] for ligne in lignes_murs(longueurs_murs(plan), releve, plan.matiere_murs)}
+
+
+@pytest.mark.parametrize("cle, valeur, nature", [
+    ("troncons", {"E99": {"mesures": ["ouest-h"], "plus_m": 0.0}}, "un mur"),
+    ("le_long", {"E99": {"nom": "faute", "mesure_m": 1.0}}, "un mur"),
+    ("non_mesurables", {"E99": "faute"}, "un mur"),
+    ("menuiseries", [{"id": "F99", "largeur_m": 1.0}], "une fenetre ni une porte"),
+], ids=["troncons", "le_long", "non_mesurables", "menuiseries"])
+def test_un_numero_du_releve_inconnu_du_plan_actuel_arrete_le_programme(cle: str, valeur: object, nature: str, tmp_path: Path):
+    actuel = piece_d_essai(tmp_path, **LOGEMENT)
+    with pytest.raises(SystemExit, match=rf"releve laser du plan actuel, {cle} : [EF]99 n'est pas {nature} du plan"):
+        releve_des_tableaux({**RELEVE, cle: valeur}, actuel, charger(tmp_path / "essai.json")["axes"])
 
 
 def test_la_longueur_d_un_mur_est_noire_grise_ou_rouge_selon_le_releve(tmp_path: Path):

@@ -75,6 +75,13 @@ def test_les_deux_lignes_des_murs_disent_aucun_quand_tout_est_confirme(tmp_path:
     assert capsys.readouterr().out.splitlines()[1:] == ["murs non confirmes par le releve : aucun", "murs non mesurables : aucun"]
 
 
+@pytest.mark.parametrize("cle, entree", [("mesures", OUEST_H), ("menuiseries", {"id": "F1", "largeur_m": 1.0})], ids=["mesures", "menuiseries"])
+def test_un_id_en_double_dans_le_releve_arrete_le_programme(cle: str, entree: dict, tmp_path: Path):
+    ecrire_logement(tmp_path, {**ECARTS, cle: [entree, {**entree, "mesure_m": 2.0}]})
+    with pytest.raises(SystemExit, match=rf"releve-actuel\.json : id en double {entree['id']} \(cle {cle}\)"):
+        generation.releve_laser(projet_du_dossier(tmp_path))
+
+
 def test_la_commande_ecarts_se_lance_depuis_le_dossier_du_logement(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
     ecrire_logement(tmp_path, ECARTS)
     monkeypatch.chdir(tmp_path)

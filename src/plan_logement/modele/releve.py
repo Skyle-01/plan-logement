@@ -9,7 +9,13 @@ from shapely.geometry import LineString
 from shapely.geometry.base import BaseGeometry
 
 from plan_logement.donnees.axes import ECHELLE_PX_PAR_M, px_x, px_y, valeur_m
-from plan_logement.modele.plan import Pt, entre_faces
+from plan_logement.modele.plan import (
+    Plan,
+    Pt,
+    entre_faces,
+    espace_libre,
+    verifier_numeros_connus,
+)
 
 TOLERANCE_RELEVE_M = 0.01  # ecart (m) au-dela duquel une cote n'est pas confirmee par une mesure : bouts sur d'autres faces, ou longueur differente
 # statut de la longueur d'un mur face au releve : la regle est dans statut_mur
@@ -92,10 +98,29 @@ def longueurs_par_mur(releve: dict) -> dict[str, float]:
     return longueurs_par_troncons(releve.get("troncons", {}), releve["mesures"]) | le_long
 
 
-def releve_des_tableaux(releve: dict, libre: BaseGeometry, axes: dict) -> ReleveLaser:
-    """Les valeurs du releve laser (donnees/releve-actuel.json lu) que les tableaux comparent au dessin. libre et axes : espace_libre() et cle axes du plan actuel,
-    sur lequel les mesures ont ete faites."""
-    return ReleveLaser(segments_releves(libre, axes, releve["mesures"]), longueurs_par_mur(releve), releve.get("non_mesurables", {}),
+def verifier_ids(releve: dict, nom: str) -> None:
+    """Arrete le programme, en nommant le fichier `nom`, si deux entrees de la cle mesures, ou deux de la cle menuiseries, ont le meme id : la derniere remplacerait l'autre."""
+    for cle in ("mesures", "menuiseries"):
+        ids = [entree["id"] for entree in releve.get(cle, [])]
+        doubles = sorted({i for i in ids if ids.count(i) > 1})
+        if doubles:
+            raise SystemExit(f"{nom} : id en double {', '.join(doubles)} (cle {cle})")
+
+
+def verifier_numeros(releve: dict, actuel: Plan) -> None:
+    """Arrete le programme si le releve nomme un mur, une fenetre ou une porte que le plan actuel n'a pas : la mesure serait ignoree sans message."""
+    murs = {m.numero for m in actuel.murs_numerotes}
+    for cle in ("troncons", "le_long", "non_mesurables"):
+        verifier_numeros_connus(f"releve laser du plan actuel, {cle}", releve.get(cle, {}), murs, "un mur")
+    ouvertures = {numero for numero, _, _ in actuel.menuiseries()}
+    verifier_numeros_connus("releve laser du plan actuel, menuiseries", [m["id"] for m in releve.get("menuiseries", [])], ouvertures, "une fenetre ni une porte")
+
+
+def releve_des_tableaux(releve: dict, actuel: Plan, axes: dict) -> ReleveLaser:
+    """Les valeurs du releve laser (donnees/releve-actuel.json lu) que les tableaux comparent au dessin. actuel et axes : le plan actuel, sur lequel les mesures
+    ont ete faites, et sa cle axes. Un numero inconnu de ce plan arrete le programme (verifier_numeros)."""
+    verifier_numeros(releve, actuel)
+    return ReleveLaser(segments_releves(espace_libre(actuel), axes, releve["mesures"]), longueurs_par_mur(releve), releve.get("non_mesurables", {}),
                        {m["id"]: m for m in releve.get("menuiseries", [])})
 
 

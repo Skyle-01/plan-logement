@@ -137,7 +137,7 @@ Champs d'un objet :
 
 Ces clés dessinent un existant ou une proposition. Elles ne disent rien d'une norme.
 
-Un `id` en double dans une de ces listes arrête le programme. `electricite` et `luminaires_fixes` comptent comme une seule liste, car `commandes` nomme les lampes des deux. Le même `id` est permis dans deux autres listes, par exemple une prise et une arrivée d'eau.
+Un `id` en double dans une de ces listes arrête le programme. `electricite` et `luminaires_fixes` comptent comme une seule liste, car `commandes` nomme les lampes des deux. `tuyaux` compte comme une seule liste avec les autres objets qui ont un champ `id` : meubles, équipements, portes. Dans tous les autres cas, le même `id` est permis dans deux listes, par exemple une prise et une arrivée d'eau.
 
 | Clé | Forme | Sens |
 |---|---|---|

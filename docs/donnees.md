@@ -83,7 +83,7 @@ Dans les tableaux, un `?` marque un champ facultatif.
 | `epaisseur_verrieres_m` | nombre | épaisseur des verrières. À donner dès que le plan a des `verrieres` : sans elle, elles ne ferment aucune pièce |
 | `hauteur_plafond_m` | nombre | hauteur sous plafond, lue par la maquette 3D et le contrôle des poutres. Sans elle, `maquette` s'arrête, `tout` saute la maquette, et un plan qui a des `poutres` s'arrête |
 | `contour` | liste de points `[x, y]` | l'axe des murs extérieurs, dans l'ordre, sans répéter le premier point. Chaque point est un coin : un point au milieu d'un mur droit arrête le programme. Obligatoire |
-| `murs_beton` | `[x1, y1, x2, y2]`, plus `numero`, plus `dx, dy` | murs porteurs intérieurs, hachurés, de l'épaisseur `epaisseur_murs_m`. Les champs en plus sont ceux d'une cloison |
+| `murs_beton` | `[x1, y1, x2, y2]`, plus `numero`, plus `dx, dy` | murs porteurs intérieurs, hachurés, de l'épaisseur `epaisseur_murs_m`. Les champs en plus sont ceux d'une cloison. Le mur dépasse chaque bout de son axe de la moitié de son épaisseur. Contre un autre mur en béton, finir l'axe sur l'axe de ce mur. Contre une cloison, plus mince, finir l'axe à une demi-épaisseur de sa face (10 cm pour un mur de 20 cm) : plus loin, le bout ressort derrière la cloison, la longueur du mur est trop grande et un `ATTENTION` le signale |
 | `cloisons` | `[x1, y1, x2, y2]`, plus `numero`, plus `dx, dy`, plus `epaisseur_m` | cloisons. Les champs en plus s'ajoutent dans cet ordre. `numero` : `"C1"`... ; `dx, dy`, toujours les deux, déplacent la pastille du numéro (px du dessin) ; `epaisseur_m` donne une épaisseur propre et suit `dx, dy` (écrire `0, 0` pour ne rien déplacer). Obligatoire, même vide |
 | `colonne` | segments `[x1, y1, x2, y2]` | cloisons fixes autour d'un passage de tuyau, sans numéro |
 | `verrieres` | `[x1, y1, x2, y2, numero]` | cloisons vitrées, d'épaisseur `epaisseur_verrieres_m` |
@@ -287,6 +287,7 @@ Une ligne `ATTENTION` avertit et ne corrige rien. Les contrôles signalent :
 - un dégagement bloqué, ou un passage de la clé `couloirs` trop étroit ;
 - un vantail de fenêtre au-dessus d'un objet plus haut que l'allège, un objet trop haut sous un coffre de volet ou une poutre ;
 - un symbole électrique qui n'est plus sur la face d'un mur, un radiateur loin de tout mur ;
+- un mur en béton intérieur dont le bout ressort derrière la cloison où il s'arrête ;
 - un tableau trop long pour sa place (15 lignes, soit 30 murs en deux colonnes ; 13 lignes pour les menuiseries avec un relevé laser).
 
 Les surfaces sont calculées sur le dessin : chaque pièce est la zone fermée entre les faces des murs. Elles ne se saisissent jamais.

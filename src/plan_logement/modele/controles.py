@@ -2,15 +2,18 @@
 import math
 import re
 
+from shapely import get_parts
 from shapely.geometry import Point, Polygon
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import nearest_points, unary_union
 
 from plan_logement.modele.plan import (
     TOLERANCE_M,
+    TOLERANCE_PX,
     Plan,
     Pt,
     arc_balaye,
+    avec_bouts_carres,
     balayage,
     etage,
     segment_libre,
@@ -152,6 +155,25 @@ def poutres_sur_objets(plan: Plan, plafond_m: float | None) -> list[str]:
     return lignes
 
 
+def murs_beton_qui_depassent(plan: Plan) -> list[str]:
+    """Messages ATTENTION pour un mur en beton interieur dont le bout carre ressort derriere le mur, plus mince, ou il s'arrete : longueurs_murs compte ce bout.
+    C'est un morceau du mur, coupe du reste par les autres murs, qui n'a rien de la partie le long de l'axe. Un mur qui traverse une cloison n'est pas signale."""
+    lignes: list[str] = []
+    contour = plan.contour_beton()
+    surfaces = plan.surfaces_beton() + plan.surfaces_cloisons()
+    for i, m in enumerate(plan.murs_beton):
+        demi = m.epaisseur / 2
+        le_long_de_l_axe = m.axe().buffer(demi, cap_style="flat")
+        axe = avec_bouts_carres(m.axe(), demi)
+        morceaux = get_parts(m.surface().difference(unary_union([contour] + [s for source, s in surfaces if source is not m])))
+        for bout in (Point(axe.coords[0]), Point(axe.coords[-1])):
+            for morceau in morceaux:
+                if morceau.distance(bout) < TOLERANCE_PX and morceau.area > SEUIL_PX2 and morceau.intersection(le_long_de_l_axe).area <= SEUIL_PX2:
+                    lignes.append(f"ATTENTION : le bout du mur en beton {m.numero or f'murs_beton[{i}]'} depasse de {axe.intersection(morceau).length / plan.S * 100:.1f} cm derriere le mur ou il s'arrete, "
+                                  f"et sa longueur le compte : arreter son axe a {demi / plan.S * 100:.0f} cm de la face de ce mur")
+    return lignes
+
+
 def ecart_aux_axes(points: tuple[Pt, Pt], axes: list[BaseGeometry]) -> float:
     """Distance (px) du point le plus ecarte a l'axe le plus proche de lui."""
     return max(min(axe.distance(Point(p)) for axe in axes) for p in points)
@@ -161,7 +183,7 @@ def controles(plan: Plan) -> list[str]:
     """Les lignes a afficher, sans rien corriger : un message ATTENTION pour un equipement, un meuble ou un radiateur dans un mur ou sur un autre
     (sauf un objet tout entier au-dessus de l'autre, d'apres base_m et hauteur_m ; sous un lit haut, champ poteaux_m, l'espace libre commence sous son cadre : un bureau plus bas que le cadre n'est pas signale), un battant sur un equipement ou un autre battant, un degagement (cle degagement) bloque devant un equipement et un couloir plus etroit que la cle largeur_passage_m (Plan.largeur_passage_m) ;
     un petit ecart entre un objet et un mur ou un autre objet, une taille nominale non tenue (voir ecarts_et_tailles) ;
-    un symbole electrique qui n'est plus sur la face d'un mur et un radiateur a 5 cm ou plus de tout mur (voir murs_quittes) ;
+    un symbole electrique qui n'est plus sur la face d'un mur et un radiateur a 5 cm ou plus de tout mur (voir murs_quittes) ; un mur en beton dont le bout ressort derriere une cloison (voir murs_beton_qui_depassent) ;
     un montant de porte a plus de 2 cm de l'axe d'un mur ; un bout de fenetre ou de porte fixe a plus de 2 cm de l'axe du contour et des murs en beton ; un couloir dont un bout n'entre pas
     dans un obstacle ; la largeur de chaque couloir, meme sans alerte (un couloir etroit dont la largeur est acceptee, cle accepte_m, n'est pas une alerte).
     Les quasi-alignements sont dans alignements() de axes.py."""
@@ -209,6 +231,7 @@ def controles(plan: Plan) -> list[str]:
     # un plan de travail est controle pour le petit ecart, pas pour le chevauchement d'un equipement (voir plus haut)
     lignes += ecarts_et_tailles(plan, murs, {**objets, **{e["id"]: Polygon(e["polygone"]) for e in plan.plans_de_travail}}, etages)
     lignes += murs_quittes(plan)
+    lignes += murs_beton_qui_depassent(plan)
     libre = sol_libre(plan)
     for nom, x1, y1, x2, y2, _, accepte in plan.couloirs:
         segment = segment_libre(libre, x1, y1, x2, y2)

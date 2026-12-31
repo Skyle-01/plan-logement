@@ -35,5 +35,4 @@ Pour un bug : les étapes pour le reproduire, le résultat attendu, le résultat
 | Type | Priorité | Sujet |
 | ---- | -------- | ----- |
 | tech | P2 | [Lancer les tests sur GitHub, sous Windows et Linux](tech/tests-automatiques-github.md) |
-| bug | P3 | [Ne pas compter le bout d'un mur en béton qui dépasse d'une cloison](bug/longueur-d-un-mur-en-beton-contre-une-cloison.md) |
 | feat | P3 | [Produire des images 3D du logement](feat/images-3d-du-logement.md) |

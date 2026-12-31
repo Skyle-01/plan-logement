@@ -44,6 +44,21 @@ PORTE_FIXE = {"id": "porte_entree", "numero": "D1", "nom": "Entree", "debut": [1
 
 # (message, cles qui le produisent, cles voisines qui n'en produisent aucun)
 CAS = {
+    "mur en beton qui depasse d'une cloison": (
+        "le bout du mur en beton E9 depasse de 6.5 cm derriere le mur ou il s'arrete",
+        {"cloisons": [CLOISON], "murs_beton": [[2.0, 1.5, 4.0, 1.5, "E9"]]},
+        [{"cloisons": [CLOISON], "murs_beton": [[2.135, 1.5, 4.0, 1.5, "E9"]]},  # le bout carre finit sur la face de la cloison
+         {"cloisons": [CLOISON], "murs_beton": [[2.1, 1.5, 4.0, 1.5, "E9"]]},  # il finit dans la cloison
+         {"cloisons": [CLOISON], "murs_beton": [[1.0, 1.5, 4.0, 1.5, "E9"]]},  # il traverse la cloison
+         {"cloisons": [[2.0, 1.5, 2.0, 3.0]], "murs_beton": [[2.0, 1.5, 4.0, 1.5, "E9"]]},  # la cloison part du bout du mur
+         {"murs_beton": [[2.0, 0.0, 2.0, 3.0, "E8"], [2.0, 1.5, 4.0, 1.5, "E9"]]},  # il s'arrete contre un mur en beton, aussi epais
+         {"contour": [[0, 3], [4, 3], [3, 0], [0, 0]], "murs_beton": [[1.0, 1.5, 3.5, 1.5, "E9"]]}],  # et contre un mur du contour en biais
+    ),
+    "mur en beton sans numero qui depasse par sa fin": (
+        "le bout du mur en beton murs_beton[1] depasse de 3.0 cm derriere le mur ou il s'arrete",
+        {"cloisons": [CLOISON], "murs_beton": [[2.135, 0.5, 4.0, 0.5], [0.0, 1.5, 1.965, 1.5]]},
+        [{"cloisons": [CLOISON], "murs_beton": [[2.135, 0.5, 4.0, 0.5], [0.0, 1.5, 1.865, 1.5]]}],
+    ),
     "porte hors de son mur": (
         "un montant de la porte D1 est a 5.0 cm de l'axe d'un mur",
         {"cloisons": [CLOISON], "portes": [porte("D1", [2.05, 1.0], [2.05, 1.8], "est")]},

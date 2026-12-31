@@ -8,6 +8,8 @@ Checked: 2026-12-31
 
 Pour le reproduire : dans une pièce, une cloison de 7 cm d'axe x = 2 m et un tuyau d'eau qui finit à x = 1,965 m, sur sa face. Attendu : aucune traversée. Obtenu : une traversée, donc une marque sur le plan et l'entrée « Traversée de mur (calculée) » dans la légende. Même résultat avec une cloison de 10 cm et un tuyau qui finit à x = 1,95 m.
 
+`tests/test_plomberie.py` a un test de ce contact (cloison de 10 cm d'axe x = 2,5 m, tuyau qui finit à 2,45 m) : il passe seulement parce que l'arrondi tombe du bon côté à cet endroit. Le remplacer par le test paramétré ci-dessous.
+
 Le module a déjà une tolérance pour ce cas, `TOLERANCE_PX`.
 
 ## Terminé quand
